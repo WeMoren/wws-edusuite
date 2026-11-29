@@ -2255,3 +2255,311 @@ The existing middleware order, routes, controllers, and database implementation 
 
 
 November 19, 2026 — Document authorization image upload limit increased to 10 MB; AVIF signature and stamp save and persistence verified.
+
+---
+
+# 30. AUTHORITATIVE CURRENT PROJECT STATE — NOVEMBER 29, 2026
+
+
+
+This section is the current project handoff and supersedes older development priorities, next-action instructions, and status statements wherever they conflict with the information below. Earlier sections remain as historical development records.
+
+## 30.1 Current Git and Release Checkpoint
+
+
+
+Latest commit: `c994dd8 Build platform control panel and notification services`.
+
+
+
+- Branch: `master`.
+
+- Remote: `origin/master`.
+
+- The latest application-code checkpoint is synchronized with the remote.
+
+- No application-code changes are pending.
+
+- Existing local backups, generated metadata, and untracked artifacts remain untouched.
+
+- Do not stage, delete, or modify those artifacts during routine work.
+
+- Do not commit or push without explicit approval.
+
+
+
+## 30.2 Database Migration Checkpoint
+
+
+
+The migration history currently reaches migration 078. Migrations added since the earlier documented checkpoint:
+
+
+
+- 061: Expense academic-period support.
+
+- 062–066: Student promotion criteria, permissions, validation, version editing, and academic-level subject-combination requirements.
+
+- 067: School motto and result-document profile snapshots.
+
+- 068: Result authorization permission.
+
+- 069: Finalized result section and ranking totals.
+
+- 070: Academic Analytics permission.
+
+- 071: Subjects-offered totals on result documents.
+
+- 072–073: Platform administrator foundation and Platform Owner role.
+
+- 074: Platform school visibility and test-tenant flags.
+
+- 075: Platform subscription action audit.
+
+- 076: Notification outbox.
+
+- 077: Configurable trial and grace-period extension days.
+
+- 078: Platform development items.
+
+
+
+Migrations are applied manually. Do not apply migrations or modify database state without explicit approval.
+
+## 30.3 School Subscription and Access
+
+
+
+Current subscription pricing and policy:
+
+
+
+- ₦1,200 per active/enrolled student per year.
+
+- ₦60,000 minimum annual subscription.
+
+- 30-day trial.
+
+- 7-day grace period.
+
+- No setup fee.
+
+- Paystack handles platform subscriptions separately from school fee payments.
+
+
+
+Subscription access states are `active`, `grace`, and `restricted`. Restricted access is enforced through `requireSubscriptionAccess`, returning `403 SUBSCRIPTION_RESTRICTED`.
+
+
+
+Subscription management, Settings, profile, and support remain accessible when academic access is restricted. Subscription access is included in the authenticated-user response and maintained by the frontend authentication context. Principal bypass behavior remains in place.
+
+## 30.4 Academic Analytics, Progression, and Results
+
+
+
+- Academic Analytics is integrated with backend data and protected by its dedicated permission.
+
+- Migration 070 introduced the Academic Analytics permission; migration 071 added subjects-offered totals to result documents.
+
+- The dashboard route is `/dashboard/academic-analytics`.
+
+- Student progression includes destination class and section names.
+
+- Promotion criteria support configuration, permissions, validation, and controlled editing of unsealed versions.
+
+- Subject-combination requirements are supported at the academic-level configuration stage.
+
+- Student promotion is not automatic. Graduation is not automatic.
+
+- Progression must preserve historical enrollment and financial records.
+
+- Results supports backend result-document status lookup and draft creation for authorized users.
+
+- Result authorization and finalized-document snapshot workflows are part of the backend.
+
+- Finalized PDF browser end-to-end verification should not be considered complete unless separately tested.
+
+
+
+Preserve existing academic, assessment, progression, and financial workflows when making further changes.
+
+## 30.5 Platform Control Panel
+
+
+
+- Platform administration uses a separate `platform_admins` identity and authentication system.
+
+- Platform sessions use the `wws_platform_session` cookie with an eight-hour lifetime, HttpOnly, and strict same-site settings.
+
+- The `platform_owner` role has platform permissions, and forced password changes are enforced through `must_change_password`.
+
+- Platform routes and modules cover Dashboard, Schools, Activity, Subscriptions, Users, System Health, and Development.
+
+- School visibility and test-tenant flags support platform-level school management.
+
+- Subscription actions include Extend Trial, Extend Grace Period, Activate, and Suspend.
+
+- Platform subscription actions are recorded in the subscription action audit trail.
+
+- Developer-facing pages use backend-driven data rather than hardcoded demonstration values.
+
+- The Platform Control Panel sidebar is responsive: on smaller screens it uses a drawer with a hamburger control and backdrop, supports Escape to close, locks background scrolling while open, and closes after navigation.
+
+- The responsive sidebar work was verified in the browser. This checkpoint applies to the Platform Control Panel, not automatically to the school dashboard sidebar.
+
+
+
+Keep platform authentication and authorization isolated from school-user authentication and authorization.
+
+## 30.6 Transactional Email and Notification Infrastructure
+
+
+
+- Transactional email uses Resend and the configured `RESEND_API_KEY` and `RESEND_FROM_EMAIL` environment variables.
+
+- The sender display name is `WeMoren Web Services | WWS-EduSuite`. WeMoren Web Services is the company; WWS-EduSuite is the product.
+
+- Shared email branding and notification rendering are separated into reusable services.
+
+- The notification outbox uses migration 076 and supports `school_welcome`, `trial_extended`, `grace_period_extended`, `subscription_activated`, and `payment_confirmed` events.
+
+- The notification worker processes queued outbox events, keeping email delivery separate from the main request lifecycle.
+
+- Trial and grace-period extension notifications are supported by the transactional notification infrastructure.
+
+
+
+### Future Marketing Email Architecture — Not Yet Implemented
+
+
+
+The following are agreed architecture decisions for future marketing campaign functionality, not claims about currently implemented features:
+
+
+
+- Campaign creation and sending access: both the Platform Owner and a dedicated Marketing Admin.
+
+- Campaign approval: optional approval, supporting both approval and direct-send paths.
+
+- Marketing campaigns must remain separate from transactional and authentication emails while sharing the Resend provider.
+
+- Campaigns may target addresses that are not registered school accounts.
+
+- The design must include consent records, unsubscribe and suppression management, bounce and complaint webhooks, address validation, rate and duplicate prevention, and audit history.
+
+
+
+Do not treat marketing campaigns as implemented until the dedicated functionality is built and verified.
+
+## 30.7 Application Architecture and Environment
+
+
+
+- Frontend: React with Vite, located in `client/`.
+
+- Styling: plain CSS; preserve the existing component and styling conventions.
+
+- Backend: Express 5 ES modules, located in `server/`.
+
+- Database: PostgreSQL, database name `wws_edusuite`.
+
+- Local API base URL: `http://localhost:5000/api`.
+
+- Local frontend origin: `http://localhost:5173`.
+
+- Database configuration is loaded from the server environment through `server/src/config/db.js`.
+
+- Database environment variables: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`.
+
+- CORS currently allows the local frontend origin. Update the allowed origin for the production deployment.
+
+- Database migrations are managed manually; no automated migration runner has been established.
+
+
+
+### Development and Change Rules
+
+
+
+- Treat backend data and authorization as the source of truth.
+
+- Preserve existing working workflows and make isolated, backward-compatible changes wherever possible.
+
+- Do not invent database tables, columns, permissions, or API response fields.
+
+- Inspect the relevant implementation before changing it; avoid unnecessary broad refactors.
+
+- Do not apply migrations, mutate database records, or perform destructive cleanup without explicit approval.
+
+- Do not stage, commit, or push changes without explicit approval.
+
+- Keep local backups and generated artifacts untouched unless their cleanup is specifically requested.
+
+- Keep the existing backend terminal running during frontend or code-only work; do not start duplicate servers or workers unnecessarily.
+
+## 30.8 Verification Status and Outstanding Work
+
+
+
+### Verified Checkpoints
+
+
+
+- Latest application-code checkpoint `c994dd8` is synchronized with `origin/master`.
+
+- The frontend production build passed after the Platform Control Panel responsive sidebar changes.
+
+- The Platform Control Panel mobile navigation behavior was tested in the browser.
+
+- The platform subscription and notification infrastructure is represented in the current migration and service history.
+
+
+
+Do not claim that every backend integration, security scenario, or finalized-result PDF browser workflow has passed end-to-end testing unless that verification has actually been performed.
+
+
+
+### Security and Product Follow-ups
+
+
+
+- Review and enforce school suspension status in school authentication middleware if this has not already been resolved.
+
+- Continue security review of authentication, authorization, tenant isolation, SQL queries, uploads, CSRF, XSS, session handling, and dependency vulnerabilities.
+
+- Review platform suspension enforcement and ensure privileged actions remain permission-checked and audited.
+
+- Continue testing subscription restriction boundaries without disrupting subscription management or other intentionally accessible areas.
+
+- Complete and verify outstanding result-document PDF workflows.
+
+- Implement platform administrator recovery and invitation workflows when prioritized.
+
+- Implement the separately specified marketing campaign architecture only after the initial transactional email services are complete and stable.
+
+
+
+## 30.9 Next-Session Handoff
+
+
+
+1. Start by checking `git status -sb` and confirming the current branch and remote synchronization.
+
+2. Read this authoritative section before relying on older historical next-action instructions.
+
+3. Confirm the current implementation state before selecting the next task; do not assume an outstanding item remains unresolved without checking.
+
+4. Continue with one focused change at a time, using exact file paths and targeted edits.
+
+5. Run appropriate syntax checks, frontend builds, and relevant verification after changes.
+
+6. Leave staging, commits, pushes, and database mutations for explicit user approval.
+
+
+
+## 31. LAST UPDATED
+
+
+
+November 29, 2026 — Added the authoritative project checkpoint covering migrations through 078, subscription access, academic workflows, Platform Control Panel, transactional notifications, future marketing architecture decisions, environment configuration, verification, security follow-ups, and development handoff.
