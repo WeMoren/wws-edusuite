@@ -1,34 +1,47 @@
+
 import React, { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { usePlatformAuth } from "../auth/PlatformAuthContext";
 import "../styles/developer-login.css";
 
-
 const DeveloperLogin = () => {
-  const { developer, login } = usePlatformAuth();
+  const { developer, loading, login } = usePlatformAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  if (loading) {
+    return <div>Checking platform session...</div>;
+  }
 
   if (developer) {
     return <Navigate to="/platform" replace />;
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (submitting) return;
+
     setError("");
+    setSubmitting(true);
 
-    const success = login(email, password);
+    try {
+      const success = await login(email, password);
 
-    if (!success) {
-      setError("Invalid developer email or password.");
-      return;
+      if (!success) {
+        setError("Invalid developer email or password.");
+        return;
+      }
+
+      setPassword("");
+      navigate("/platform", { replace: true });
+    } finally {
+      setSubmitting(false);
     }
-
-    navigate("/platform");
   };
 
   return (
@@ -51,7 +64,9 @@ const DeveloperLogin = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter developer email"
+              autoComplete="username"
               required
+              disabled={submitting}
             />
           </div>
 
@@ -66,7 +81,9 @@ const DeveloperLogin = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter password"
+              autoComplete="current-password"
               required
+              disabled={submitting}
             />
           </div>
 
@@ -76,8 +93,8 @@ const DeveloperLogin = () => {
             </p>
           )}
 
-          <button type="submit">
-            Developer Login
+          <button type="submit" disabled={submitting}>
+            {submitting ? "Authenticating..." : "Developer Login"}
           </button>
         </form>
       </div>

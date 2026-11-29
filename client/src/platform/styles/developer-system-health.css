@@ -211,3 +211,125 @@
     padding: 18px;
   }
 }
+/* Live system health status variants */
+.developer-health-overall--degraded,
+.developer-health-overall--unknown {
+  border-color: #854d0e;
+  background: #422006;
+}
+
+.developer-health-overall--degraded .developer-health-dot,
+.developer-health-overall--unknown .developer-health-dot {
+  background: #f59e0b;
+}
+
+.developer-health-overall--degraded strong,
+.developer-health-overall--unknown strong {
+  color: #fde68a;
+}
+
+.developer-health-overall--degraded div > span,
+.developer-health-overall--unknown div > span {
+  color: #fbbf24;
+}
+
+.developer-health-overall--unavailable {
+  border-color: #991b1b;
+  background: #450a0a;
+}
+
+.developer-health-overall--unavailable .developer-health-dot {
+  background: #ef4444;
+}
+
+.developer-health-overall--unavailable strong {
+  color: #fca5a5;
+}
+
+.developer-health-overall--unavailable div > span {
+  color: #f87171;
+}
+
+.developer-health-status--configured {
+  border-color: #1d4ed8;
+  background: #172554;
+  color: #93c5fd;
+}
+
+.developer-health-status--configured .developer-health-status-dot {
+  background: #60a5fa;
+}
+
+.developer-health-status--not-configured,
+.developer-health-status--unknown {
+  border-color: #854d0e;
+  background: #422006;
+  color: #fde68a;
+}
+
+.developer-health-status--not-configured .developer-health-status-dot,
+.developer-health-status--unknown .developer-health-status-dot {
+  background: #f59e0b;
+}
+
+.developer-health-status--unavailable {
+  border-color: #991b1b;
+  background: #450a0a;
+  color: #fca5a5;
+}
+
+.developer-health-status--unavailable .developer-health-status-dot {
+  background: #ef4444;
+}
+
+.developer-health-refresh,
+.developer-health-error button {
+  padding: 9px 14px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.developer-health-refresh:hover,
+.developer-health-error button:hover {
+  background: #334155;
+}
+
+.developer-health-refresh:disabled,
+.developer-health-error button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.developer-health-error {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid #991b1b;
+  border-radius: 10px;
+  background: #450a0a;
+}
+
+.developer-health-error strong {
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+.developer-health-error p {
+  margin: 6px 0 12px;
+  color: #fecaca;
+  font-size: 12px;
+}
+
+.developer-health-status--not-monitored {
+  border-color: #475569;
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+.developer-health-status--not-monitored .developer-health-status-dot {
+  background: #94a3b8;
+}

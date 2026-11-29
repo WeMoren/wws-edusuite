@@ -76,6 +76,127 @@
   padding: 24px;
 }
 
+.developer-subscription-action-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 620px;
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #263449;
+  border-radius: 10px;
+  background: #0b1220;
+}
+
+.developer-subscription-action-form h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 16px;
+}
+
+.developer-subscription-action-form p {
+  margin: 0 0 8px;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.developer-subscription-action-form label {
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.developer-subscription-action-form input:not([type="checkbox"]),
+.developer-subscription-action-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  outline: none;
+  background: #0f172a;
+  color: #f8fafc;
+  font: inherit;
+  font-size: 13px;
+}
+
+.developer-subscription-action-form input:focus,
+.developer-subscription-action-form textarea:focus {
+  border-color: #3b82f6;
+}
+
+.developer-subscription-action-form textarea {
+  resize: vertical;
+}
+
+.developer-subscription-action-form button {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #2563eb;
+  border-radius: 7px;
+  background: #1d4ed8;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.developer-subscription-action-form button:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.developer-subscription-action-form button:disabled,
+.developer-action-buttons button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.developer-activation-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  line-height: 1.5;
+}
+
+.developer-activation-confirmation input {
+  margin-top: 2px;
+  accent-color: #2563eb;
+}
+
+.developer-action-feedback {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.developer-action-feedback--success {
+  border-color: #166534;
+  background: #052e16;
+  color: #86efac;
+}
+
+.developer-action-feedback--error {
+  border-color: #991b1b;
+  background: #450a0a;
+  color: #fca5a5;
+}
+
+@media (max-width: 600px) {
+  .developer-subscription-action-form {
+    padding: 16px;
+  }
+
+  .developer-subscription-action-form button {
+    width: 100%;
+  }
+}
+
 @media (max-width: 900px) {
   .developer-subscription-overview {
     grid-template-columns: 1fr;
@@ -94,4 +215,50 @@
   .developer-subscription-highlight strong {
     font-size: 28px;
   }
+}
+/* Subscription payment history badges */
+.developer-payment-method-badge,
+.developer-payment-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.developer-payment-method-badge {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+.developer-payment-status-badge--success,
+.developer-payment-status-badge--successful {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.developer-payment-status-badge--failed {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+}
+
+.developer-payment-status-badge--pending,
+.developer-payment-status-badge--processing {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+.developer-payment-status-badge--unknown {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.2);
 }

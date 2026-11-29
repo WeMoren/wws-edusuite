@@ -167,3 +167,120 @@
   border-color: #2563eb;
   background: rgba(37, 99, 235, 0.1);
 }
+/* Platform Schools: test school and subscription labels */
+.developer-school-name strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.developer-school-test-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24 !important;
+  font-size: 10px !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.developer-school-plan {
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* Keep horizontal scrolling isolated to the Schools table */
+.developer-schools .developer-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.developer-schools .developer-table {
+  width: 100%;
+  min-width: 1100px;
+}
+
+/* Schools pagination */
+.developer-schools-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #263449;
+}
+
+.developer-schools-pagination__info {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.developer-schools-pagination__controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.developer-schools-pagination__controls label,
+.developer-schools-pagination__controls span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.developer-schools-pagination__controls select,
+.developer-schools-pagination__controls button {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid #263449;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #cbd5e1;
+  font: inherit;
+  font-size: 12px;
+}
+
+.developer-schools-pagination__controls button {
+  cursor: pointer;
+}
+
+.developer-schools-pagination__controls button:hover:not(:disabled) {
+  border-color: #2563eb;
+  color: #60a5fa;
+}
+
+.developer-schools-pagination__controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Responsive Schools toolbar and pagination */
+@media (max-width: 640px) {
+  .developer-schools-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .developer-schools-search,
+  .developer-schools-filter {
+    width: 100%;
+    max-width: none;
+  }
+
+  .developer-schools-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .developer-schools-pagination__controls {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}

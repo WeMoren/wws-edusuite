@@ -1,49 +1,137 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "../../styles/developer-subscriptions.css";
 
+const formatDate = (value) => {
+  if (!value) return "Not available";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Not available";
+  }
+
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+const formatStatus = (value) => {
+  if (!value) return "Unknown";
+
+  return value.charAt(0).toUpperCase() + value.slice(1);
+};
+
+const formatMoney = (amount, currency) => {
+  const value = Number(amount);
+
+  if (!Number.isFinite(value)) return "Not available";
+
+  try {
+    return new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency: currency || "NGN",
+      maximumFractionDigits: 0,
+    }).format(value);
+  } catch {
+    return `${currency || "NGN"} ${value.toLocaleString()}`;
+  }
+};
+
 const DeveloperSubscriptions = () => {
+  const [subscriptions, setSubscriptions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
 
-  const subscriptions = [
-    {
-      id: "SUB-001",
-      schoolId: "SCH-001",
-      school: "WWS Test School",
-      status: "Trial",
-      students: 0,
-      amount: 60000,
-      billingCycle: "Annual",
-      startDate: "Sep 1, 2026",
-      endDate: "Oct 1, 2026",
-      renewal: "Not subscribed",
-    },
-    {
-      id: "SUB-002",
-      schoolId: "SCH-002",
-      school: "Second WWS Test School",
-      status: "Trial",
-      students: 0,
-      amount: 60000,
-      billingCycle: "Annual",
-      startDate: "Sep 3, 2026",
-      endDate: "Oct 3, 2026",
-      renewal: "Not subscribed",
-    },
-    {
-      id: "SUB-003",
-      schoolId: "SCH-003",
-      school: "Registration Test School",
-      status: "Trial",
-      students: 0,
-      amount: 60000,
-      billingCycle: "Annual",
-      startDate: "Sep 5, 2026",
-      endDate: "Oct 5, 2026",
-      renewal: "Not subscribed",
-    },
-  ];
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchSubscriptions = async () => {
+      setLoading(true);
+      setSubscriptions([]);
+      setError("");
+
+      try {
+        const response = await fetch(
+          "http://localhost:5000/api/platform/subscriptions",
+          {
+            credentials: "include",
+            signal: controller.signal,
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(
+            data.message || "Failed to load platform subscriptions."
+          );
+        }
+
+        if (!Array.isArray(data.subscriptions)) {
+          throw new Error(
+            "The server returned an invalid subscriptions response."
+          );
+        }
+
+        const formattedSubscriptions = data.subscriptions.map(
+          (subscription) => ({
+            id: subscription.id,
+            schoolId: subscription.school_id,
+            school: subscription.school_name || "Unknown School",
+            status: formatStatus(subscription.status),
+            statusValue: subscription.status || "",
+            students: Number(subscription.active_student_count) || 0,
+            amount: Number(subscription.amount) || 0,
+            currency: subscription.currency || "NGN",
+            billingCycle: subscription.billing_period
+              ? formatStatus(subscription.billing_period)
+              : "Not available",
+            plan: subscription.plan_name || "Subscription",
+            startDate: formatDate(
+              subscription.trial_start || subscription.start_date
+            ),
+            endDate: formatDate(
+              subscription.trial_end || subscription.end_date
+            ),
+            renewal: formatDate(
+              subscription.effective_grace_period_end ||
+                subscription.grace_period_end
+            ),
+          })
+        );
+
+        setSubscriptions(formattedSubscriptions);
+      } catch (fetchError) {
+        if (fetchError.name === "AbortError") return;
+
+        console.error(
+          "Failed to fetch platform subscriptions:",
+          fetchError
+        );
+
+        setError(
+          fetchError.message ||
+            "Failed to load platform subscriptions."
+        );
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchSubscriptions();
+
+    return () => {
+      controller.abort();
+    };
+  }, []);
 
   const filteredSubscriptions = useMemo(() => {
     return subscriptions.filter((subscription) => {
@@ -56,26 +144,26 @@ const DeveloperSubscriptions = () => {
 
       const matchesStatus =
         statusFilter === "all" ||
-        subscription.status.toLowerCase() === statusFilter;
+        subscription.statusValue.toLowerCase() === statusFilter;
 
       return matchesSearch && matchesStatus;
     });
-  }, [search, statusFilter]);
+  }, [subscriptions, search, statusFilter]);
 
   const totalSubscriptions = subscriptions.length;
 
   const activeSubscriptions = subscriptions.filter(
-    (subscription) => subscription.status === "Active"
+    (subscription) => subscription.statusValue === "active"
   ).length;
 
   const trialSubscriptions = subscriptions.filter(
-    (subscription) => subscription.status === "Trial"
+    (subscription) => subscription.statusValue === "trial"
   ).length;
 
   const expiredSubscriptions = subscriptions.filter(
     (subscription) =>
-      subscription.status === "Expired" ||
-      subscription.status === "Suspended"
+      subscription.statusValue === "expired" ||
+      subscription.statusValue === "suspended"
   ).length;
 
   const totalAnnualValue = subscriptions.reduce(
@@ -102,25 +190,25 @@ const DeveloperSubscriptions = () => {
       <section className="developer-stats">
         <article className="developer-stat-card">
           <span>Total Subscriptions</span>
-          <strong>{totalSubscriptions}</strong>
+          <strong>{loading ? "—" : totalSubscriptions}</strong>
           <p>Schools with subscription records</p>
         </article>
 
         <article className="developer-stat-card">
           <span>Active</span>
-          <strong>{activeSubscriptions}</strong>
+          <strong>{loading ? "—" : activeSubscriptions}</strong>
           <p>Schools with active subscriptions</p>
         </article>
 
         <article className="developer-stat-card">
           <span>Trial</span>
-          <strong>{trialSubscriptions}</strong>
+          <strong>{loading ? "—" : trialSubscriptions}</strong>
           <p>Schools currently on trial</p>
         </article>
 
         <article className="developer-stat-card">
           <span>Expired / Suspended</span>
-          <strong>{expiredSubscriptions}</strong>
+          <strong>{loading ? "—" : expiredSubscriptions}</strong>
           <p>Subscriptions requiring attention</p>
         </article>
       </section>
@@ -130,7 +218,9 @@ const DeveloperSubscriptions = () => {
           <span>Current Annual Subscription Value</span>
 
           <strong>
-            ₦{totalAnnualValue.toLocaleString()}
+            {loading
+              ? "—"
+              : formatMoney(totalAnnualValue, "NGN")}
           </strong>
 
           <p>
@@ -170,6 +260,7 @@ const DeveloperSubscriptions = () => {
               <option value="trial">Trial</option>
               <option value="expired">Expired</option>
               <option value="suspended">Suspended</option>
+              <option value="cancelled">Cancelled</option>
             </select>
           </div>
         </div>
@@ -190,7 +281,19 @@ const DeveloperSubscriptions = () => {
             </thead>
 
             <tbody>
-              {filteredSubscriptions.length > 0 ? (
+              {loading ? (
+                <tr>
+                  <td colSpan="8" className="developer-table-empty">
+                    Loading subscriptions...
+                  </td>
+                </tr>
+              ) : error ? (
+                <tr>
+                  <td colSpan="8" className="developer-table-empty">
+                    {error}
+                  </td>
+                </tr>
+              ) : filteredSubscriptions.length > 0 ? (
                 filteredSubscriptions.map((subscription) => (
                   <tr key={subscription.id}>
                     <td>
@@ -202,16 +305,20 @@ const DeveloperSubscriptions = () => {
 
                     <td>
                       <span
-                        className={`developer-status-badge developer-status-badge--${subscription.status.toLowerCase()}`}
+                        className={`developer-status-badge developer-status-badge--${subscription.statusValue}`}
                       >
                         {subscription.status}
                       </span>
+                      <small>{subscription.plan}</small>
                     </td>
 
-                    <td>{subscription.students}</td>
+                    <td>{subscription.students.toLocaleString()}</td>
 
                     <td>
-                      ₦{subscription.amount.toLocaleString()}
+                      {formatMoney(
+                        subscription.amount,
+                        subscription.currency
+                      )}
                     </td>
 
                     <td>{subscription.billingCycle}</td>
@@ -237,11 +344,10 @@ const DeveloperSubscriptions = () => {
                 ))
               ) : (
                 <tr>
-                  <td
-                    colSpan="8"
-                    className="developer-table-empty"
-                  >
-                    No subscriptions match your search.
+                  <td colSpan="8" className="developer-table-empty">
+                    {subscriptions.length === 0
+                      ? "No subscription records found."
+                      : "No subscriptions match your search."}
                   </td>
                 </tr>
               )}

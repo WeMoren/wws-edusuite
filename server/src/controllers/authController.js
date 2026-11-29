@@ -3,6 +3,7 @@ import pool from "../config/db.js";
 import jwt from "jsonwebtoken";
 import { hashPassword, verifyPassword } from "../utils/password.js";
 import { randomUUID } from "crypto";
+import { enqueueNotification } from "../services/notificationService.js";
 
 
 const normalizeEmail = (email) => typeof email === 'string' ? email.trim().toLowerCase() : '';
@@ -382,6 +383,17 @@ export const registerSchool = async (req, res) => {
                 billingSettings.trial_duration_days,
             ]
         );
+
+            await enqueueNotification(client, {
+                schoolId: school.id,
+                eventType: "school_welcome",
+                eventKey: `school-welcome:${school.id}`,
+                recipientEmail: user.email,
+                payload: {
+                        recipientName: `${user.first_name} ${user.last_name}`,
+                        schoolName: school.name,
+                },
+            });
 
         await client.query("COMMIT");
 

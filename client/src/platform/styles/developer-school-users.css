@@ -44,3 +44,10 @@
 .developer-school-users .developer-table td {
   padding: 15px 14px;
 }
+
+.developer-school-users .developer-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

@@ -1,98 +1,135 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "../../styles/developer-users.css";
 
+const formatDate = (value) => {
+  if (!value) return "Not available";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Not available";
+  }
+
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+const formatStatus = (value) => {
+  if (!value) return "Unknown";
+
+  return value.charAt(0).toUpperCase() + value.slice(1);
+};
+
 const DeveloperUsers = () => {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [schoolFilter, setSchoolFilter] = useState("all");
 
-  const users = [
-    {
-      id: "USR-001",
-      name: "Johnson Smith",
-      email: "admin@wwstestschool.com",
-      role: "Admin",
-      status: "Active",
-      schoolId: "SCH-001",
-      school: "WWS Test School",
-      joined: "Sep 1, 2026",
-    },
-    {
-      id: "USR-002",
-      name: "John Doe",
-      email: "teacher@wwstestschool.com",
-      role: "Teacher",
-      status: "Active",
-      schoolId: "SCH-001",
-      school: "WWS Test School",
-      joined: "Sep 1, 2026",
-    },
-    {
-      id: "USR-003",
-      name: "Sarah Williams",
-      email: "accountant@wwstestschool.com",
-      role: "Accountant",
-      status: "Active",
-      schoolId: "SCH-001",
-      school: "WWS Test School",
-      joined: "Sep 1, 2026",
-    },
-    {
-      id: "USR-004",
-      name: "Michael Brown",
-      email: "examofficer@wwstestschool.com",
-      role: "Exam Officer",
-      status: "Active",
-      schoolId: "SCH-001",
-      school: "WWS Test School",
-      joined: "Sep 1, 2026",
-    },
-    {
-      id: "USR-005",
-      name: "David Okafor",
-      email: "admin@secondwwstestschool.com",
-      role: "Admin",
-      status: "Active",
-      schoolId: "SCH-002",
-      school: "Second WWS Test School",
-      joined: "Sep 3, 2026",
-    },
-    {
-      id: "USR-006",
-      name: "Grace Eze",
-      email: "teacher@secondwwstestschool.com",
-      role: "Teacher",
-      status: "Inactive",
-      schoolId: "SCH-002",
-      school: "Second WWS Test School",
-      joined: "Sep 3, 2026",
-    },
-    {
-      id: "USR-007",
-      name: "Daniel Musa",
-      email: "admin@registrationtestschool.com",
-      role: "Admin",
-      status: "Active",
-      schoolId: "SCH-003",
-      school: "Registration Test School",
-      joined: "Sep 5, 2026",
-    },
-  ];
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchPlatformUsers = async () => {
+      setLoading(true);
+      setUsers([]);
+      setError("");
+
+      try {
+        const response = await fetch(
+          "http://localhost:5000/api/platform/users",
+          {
+            credentials: "include",
+            signal: controller.signal,
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(
+            data.message || "Failed to load platform users."
+          );
+        }
+
+        if (!Array.isArray(data.users)) {
+          throw new Error("The server returned an invalid users response.");
+        }
+
+        const formattedUsers = data.users.map((user) => {
+          const roles = Array.isArray(user.roles)
+            ? user.roles
+            : [];
+
+          const firstName = user.first_name || "";
+          const lastName = user.last_name || "";
+
+          return {
+            id: user.id,
+            name: `${firstName} ${lastName}`.trim() || "Unnamed User",
+            email: user.email || "No email available",
+            roles,
+            role: roles.length > 0
+              ? roles.join(", ")
+              : "Unassigned",
+            status: formatStatus(user.status),
+            schoolId: user.school_id,
+            school: user.school_name || "Unknown School",
+            joined: formatDate(user.created_at),
+          };
+        });
+
+        setUsers(formattedUsers);
+      } catch (fetchError) {
+        if (fetchError.name === "AbortError") {
+          return;
+        }
+
+        console.error(
+          "Failed to fetch platform users:",
+          fetchError
+        );
+
+        setError(
+          fetchError.message ||
+            "Failed to load platform users."
+        );
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchPlatformUsers();
+
+    return () => {
+      controller.abort();
+    };
+  }, []);
 
   const filteredUsers = useMemo(() => {
     return users.filter((user) => {
-      const searchValue = search.toLowerCase();
+      const searchValue = search.trim().toLowerCase();
 
       const matchesSearch =
         user.name.toLowerCase().includes(searchValue) ||
         user.email.toLowerCase().includes(searchValue) ||
-        user.id.toLowerCase().includes(searchValue);
+        user.id.toLowerCase().includes(searchValue) ||
+        user.school.toLowerCase().includes(searchValue);
 
       const matchesRole =
         roleFilter === "all" ||
-        user.role.toLowerCase() === roleFilter;
+        user.roles.some(
+          (role) => role.toLowerCase() === roleFilter
+        );
 
       const matchesStatus =
         statusFilter === "all" ||
@@ -109,7 +146,7 @@ const DeveloperUsers = () => {
         matchesSchool
       );
     });
-  }, [search, roleFilter, statusFilter, schoolFilter]);
+  }, [users, search, roleFilter, statusFilter, schoolFilter]);
 
   const activeUsers = users.filter(
     (user) => user.status === "Active"
@@ -120,16 +157,29 @@ const DeveloperUsers = () => {
   ).length;
 
   const adminUsers = users.filter(
-    (user) => user.role === "Admin"
+    (user) =>
+      user.roles.includes("School Admin") ||
+      user.roles.includes("Principal")
   ).length;
 
   const teacherUsers = users.filter(
-    (user) => user.role === "Teacher"
+    (user) => user.roles.includes("Teacher")
   ).length;
 
-  const schoolIds = [...new Set(
-    users.map((user) => user.schoolId)
-  )];
+  const accountantUsers = users.filter(
+    (user) => user.roles.includes("Accountant")
+  ).length;
+
+  const examOfficerUsers = users.filter(
+    (user) => user.roles.includes("Exam Officer")
+  ).length;
+
+  const schoolOptions = users.filter(
+    (user, index, allUsers) =>
+      allUsers.findIndex(
+        (candidate) => candidate.schoolId === user.schoolId
+      ) === index
+  );
 
   return (
     <div className="developer-users">
@@ -151,7 +201,7 @@ const DeveloperUsers = () => {
         <article className="developer-stat-card">
           <span>Total Users</span>
           <strong>{users.length}</strong>
-          <p>Registered platform users</p>
+          <p>Registered school user accounts</p>
         </article>
 
         <article className="developer-stat-card">
@@ -169,7 +219,7 @@ const DeveloperUsers = () => {
         <article className="developer-stat-card">
           <span>Administrators</span>
           <strong>{adminUsers}</strong>
-          <p>School administrator accounts</p>
+          <p>School administrator and principal accounts</p>
         </article>
       </section>
 
@@ -182,21 +232,13 @@ const DeveloperUsers = () => {
 
         <article className="developer-panel-card">
           <span>Accountants</span>
-          <strong>
-            {users.filter(
-              (user) => user.role === "Accountant"
-            ).length}
-          </strong>
+          <strong>{accountantUsers}</strong>
           <p>Registered accountant accounts</p>
         </article>
 
         <article className="developer-panel-card">
           <span>Exam Officers</span>
-          <strong>
-            {users.filter(
-              (user) => user.role === "Exam Officer"
-            ).length}
-          </strong>
+          <strong>{examOfficerUsers}</strong>
           <p>Registered exam officer accounts</p>
         </article>
       </section>
@@ -228,12 +270,11 @@ const DeveloperUsers = () => {
               onChange={(e) => setRoleFilter(e.target.value)}
             >
               <option value="all">All roles</option>
-              <option value="admin">Admin</option>
+              <option value="school admin">School Admin</option>
+              <option value="principal">Principal</option>
               <option value="teacher">Teacher</option>
               <option value="accountant">Accountant</option>
-              <option value="exam officer">
-                Exam Officer
-              </option>
+              <option value="exam officer">Exam Officer</option>
             </select>
           </div>
 
@@ -255,20 +296,14 @@ const DeveloperUsers = () => {
             >
               <option value="all">All schools</option>
 
-              {schoolIds.map((schoolId) => {
-                const school = users.find(
-                  (user) => user.schoolId === schoolId
-                );
-
-                return (
-                  <option
-                    value={schoolId}
-                    key={schoolId}
-                  >
-                    {school.school}
-                  </option>
-                );
-              })}
+              {schoolOptions.map((school) => (
+                <option
+                  value={school.schoolId}
+                  key={school.schoolId}
+                >
+                  {school.school}
+                </option>
+              ))}
             </select>
           </div>
         </div>
@@ -288,7 +323,19 @@ const DeveloperUsers = () => {
             </thead>
 
             <tbody>
-              {filteredUsers.length > 0 ? (
+              {loading ? (
+                <tr>
+                  <td colSpan="7" className="developer-table-empty">
+                    Loading platform users...
+                  </td>
+                </tr>
+              ) : error ? (
+                <tr>
+                  <td colSpan="7" className="developer-table-empty">
+                    {error}
+                  </td>
+                </tr>
+              ) : filteredUsers.length > 0 ? (
                 filteredUsers.map((user) => (
                   <tr key={user.id}>
                     <td>
@@ -339,7 +386,9 @@ const DeveloperUsers = () => {
                     colSpan="7"
                     className="developer-table-empty"
                   >
-                    No users match your filters.
+                    {users.length === 0
+                      ? "No registered school user accounts found."
+                      : "No users match your filters."}
                   </td>
                 </tr>
               )}

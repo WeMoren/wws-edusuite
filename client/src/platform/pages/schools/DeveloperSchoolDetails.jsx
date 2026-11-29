@@ -1,54 +1,146 @@
-import React from "react";
+
+import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import "../../styles/developer-school-details.css";
+
+const formatDate = (value) => {
+  if (!value) return "Not available";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Not available";
+  }
+
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+const formatStatus = (value) => {
+  if (!value) return "Not subscribed";
+
+  return value.charAt(0).toUpperCase() + value.slice(1);
+};
+
+const getTrialDaysRemaining = (subscriptionStatus, trialEnd) => {
+  if (subscriptionStatus !== "trial" || !trialEnd) {
+    return null;
+  }
+
+  const endDate = new Date(trialEnd);
+
+  if (Number.isNaN(endDate.getTime())) {
+    return null;
+  }
+
+  const remainingMilliseconds = endDate.getTime() - Date.now();
+
+  if (remainingMilliseconds <= 0) {
+    return 0;
+  }
+
+  return Math.ceil(remainingMilliseconds / (1000 * 60 * 60 * 24));
+};
+
+const formatBilling = (school) => {
+  if (!school.subscription_status) {
+    return "Not subscribed";
+  }
+
+  if (school.subscription_amount == null) {
+    return "Amount unavailable";
+  }
+
+  const currency = school.subscription_currency || "NGN";
+  const amount = Number(school.subscription_amount);
+
+  if (!Number.isFinite(amount)) {
+    return "Amount unavailable";
+  }
+
+  const formattedAmount = new Intl.NumberFormat("en-NG", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+
+  const billingPeriod = school.billing_period
+    ? ` / ${school.billing_period}`
+    : "";
+
+  return `${currency} ${formattedAmount}${billingPeriod}`;
+};
 
 const DeveloperSchoolDetails = () => {
   const { schoolId } = useParams();
 
-  const schools = [
-    {
-      id: "SCH-001",
-      name: "WWS Test School",
-      email: "admin@wwstestschool.com",
-      phone: "Not provided",
-      status: "Active",
-      subscription: "Trial",
-      students: 0,
-      staff: 1,
-      registered: "Sep 1, 2026",
-      trialDaysRemaining: 19,
-    },
-    {
-      id: "SCH-002",
-      name: "Second WWS Test School",
-      email: "admin@secondwwstestschool.com",
-      phone: "Not provided",
-      status: "Active",
-      subscription: "Trial",
-      students: 0,
-      staff: 1,
-      registered: "Sep 3, 2026",
-      trialDaysRemaining: 21,
-    },
-    {
-      id: "SCH-003",
-      name: "Registration Test School",
-      email: "admin@registrationtestschool.com",
-      phone: "Not provided",
-      status: "Active",
-      subscription: "Trial",
-      students: 0,
-      staff: 1,
-      registered: "Sep 5, 2026",
-      trialDaysRemaining: 23,
-    },
-  ];
+  const [school, setSchool] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
+  const [error, setError] = useState("");
 
-  const school = schools.find(
-    (item) => item.id === schoolId
-  );
+  useEffect(() => {
+    const controller = new AbortController();
 
-  if (!school) {
+    const fetchSchoolDetails = async () => {
+      setLoading(true);
+      setSchool(null);
+      setNotFound(false);
+      setError("");
+
+      try {
+        const response = await fetch(
+          `http://localhost:5000/api/platform/schools/${schoolId}`,
+          {
+            credentials: "include",
+            signal: controller.signal,
+          }
+        );
+
+        const data = await response.json();
+
+        if (response.status === 404) {
+          setNotFound(true);
+          return;
+        }
+
+        if (!response.ok || !data.success || !data.school) {
+          throw new Error(
+            data.message || "Failed to load school details."
+          );
+        }
+
+        setSchool(data.school);
+      } catch (fetchError) {
+        if (fetchError.name === "AbortError") {
+          return;
+        }
+
+        console.error(
+          "Failed to fetch school details:",
+          fetchError
+        );
+
+        setError(
+          fetchError.message || "Failed to load school details."
+        );
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchSchoolDetails();
+
+    return () => {
+      controller.abort();
+    };
+  }, [schoolId]);
+
+  if (loading) {
     return (
       <div className="developer-school-details">
         <Link
@@ -59,14 +151,45 @@ const DeveloperSchoolDetails = () => {
         </Link>
 
         <section className="developer-panel-card developer-details-not-found">
-          <h1>School Not Found</h1>
+          <h1>Loading School Details</h1>
+          <p>Please wait while we retrieve the school information.</p>
+        </section>
+      </div>
+    );
+  }
+
+  if (notFound || !school) {
+    return (
+      <div className="developer-school-details">
+        <Link
+          to="/platform/schools"
+          className="developer-back-link"
+        >
+          ← Back to Schools
+        </Link>
+
+        <section className="developer-panel-card developer-details-not-found">
+          <h1>
+            {notFound ? "School Not Found" : "Unable to Load School"}
+          </h1>
           <p>
-            The requested school could not be found.
+            {notFound
+              ? "The requested school could not be found."
+              : error || "The school information is unavailable."}
           </p>
         </section>
       </div>
     );
   }
+
+  const trialDaysRemaining = getTrialDaysRemaining(
+    school.subscription_status,
+    school.trial_end
+  );
+
+  const subscriptionStatus = formatStatus(
+    school.subscription_status
+  );
 
   return (
     <div className="developer-school-details">
@@ -76,6 +199,13 @@ const DeveloperSchoolDetails = () => {
       >
         ← Back to Schools
       </Link>
+
+      {error && (
+        <section className="developer-panel-card developer-details-not-found">
+          <h1>Notice</h1>
+          <p>{error}</p>
+        </section>
+      )}
 
       <header className="developer-page-header developer-details-header">
         <div>
@@ -90,8 +220,10 @@ const DeveloperSchoolDetails = () => {
           </p>
         </div>
 
-        <span className="developer-status-badge developer-status-badge--active">
-          {school.status}
+        <span
+          className={`developer-status-badge developer-status-badge--${school.status}`}
+        >
+          {formatStatus(school.status)}
         </span>
       </header>
 
@@ -117,17 +249,22 @@ const DeveloperSchoolDetails = () => {
 
             <div>
               <span>Admin Email</span>
-              <strong>{school.email}</strong>
+              <strong>{school.email || "Not provided"}</strong>
             </div>
 
             <div>
               <span>Phone</span>
-              <strong>{school.phone}</strong>
+              <strong>{school.phone || "Not provided"}</strong>
+            </div>
+
+            <div>
+              <span>Address</span>
+              <strong>{school.address || "Not provided"}</strong>
             </div>
 
             <div>
               <span>Registered</span>
-              <strong>{school.registered}</strong>
+              <strong>{formatDate(school.created_at)}</strong>
             </div>
           </div>
         </article>
@@ -145,20 +282,41 @@ const DeveloperSchoolDetails = () => {
               <span>Status</span>
 
               <strong className="developer-detail-highlight">
-                {school.subscription}
+                {subscriptionStatus}
               </strong>
+            </div>
+
+            <div>
+              <span>Plan</span>
+              <strong>{school.plan_name || "No plan assigned"}</strong>
             </div>
 
             <div>
               <span>Trial Remaining</span>
               <strong>
-                {school.trialDaysRemaining} days
+                {trialDaysRemaining === null
+                  ? "Not on trial"
+                  : `${trialDaysRemaining} days`}
               </strong>
             </div>
 
             <div>
               <span>Billing</span>
-              <strong>Not subscribed</strong>
+              <strong>{formatBilling(school)}</strong>
+            </div>
+
+            <div>
+              <span>Subscription Start</span>
+              <strong>
+                {formatDate(school.subscription_start_date)}
+              </strong>
+            </div>
+
+            <div>
+              <span>Subscription End</span>
+              <strong>
+                {formatDate(school.subscription_end_date)}
+              </strong>
             </div>
           </div>
         </article>
@@ -167,26 +325,34 @@ const DeveloperSchoolDetails = () => {
       <section className="developer-details-stats">
         <article className="developer-stat-card">
           <span>Students</span>
-          <strong>{school.students}</strong>
-          <p>Currently enrolled students</p>
+          <strong>{school.active_student_count ?? 0}</strong>
+          <p>Currently active students</p>
         </article>
 
         <article className="developer-stat-card">
           <span>Staff</span>
-          <strong>{school.staff}</strong>
-          <p>Registered school staff</p>
+          <strong>{school.active_staff_count ?? 0}</strong>
+          <p>Currently active school staff</p>
         </article>
 
         <article className="developer-stat-card">
           <span>Subscription</span>
-          <strong>{school.subscription}</strong>
+          <strong>{subscriptionStatus}</strong>
           <p>Current subscription state</p>
         </article>
 
         <article className="developer-stat-card">
           <span>Trial</span>
-          <strong>{school.trialDaysRemaining}</strong>
-          <p>Days remaining</p>
+          <strong>
+            {trialDaysRemaining === null
+              ? "—"
+              : trialDaysRemaining}
+          </strong>
+          <p>
+            {trialDaysRemaining === null
+              ? "School is not on trial"
+              : "Days remaining"}
+          </p>
         </article>
       </section>
 
@@ -201,26 +367,26 @@ const DeveloperSchoolDetails = () => {
         </div>
 
         <div className="developer-action-buttons">
-            <Link
-              to={`/platform/schools/${schoolId}/users`}
-              className="developer-action-button"
-            >
-              View Users & Staff
-            </Link>
-         <Link
-          to={`/platform/schools/${schoolId}/activity`}
-          className="developer-action-button"
-        >
-          View Activity
-        </Link>
+          <Link
+            to={`/platform/schools/${schoolId}/users`}
+            className="developer-action-button"
+          >
+            View Users & Staff
+          </Link>
 
-      <Link
-          to={`/platform/schools/${schoolId}/subscription`}
-          className="developer-action-button"
-        >
-          View Subscription
-      </Link>
-                
+          <Link
+            to={`/platform/schools/${schoolId}/activity`}
+            className="developer-action-button"
+          >
+            View Activity
+          </Link>
+
+          <Link
+            to={`/platform/schools/${schoolId}/subscription`}
+            className="developer-action-button"
+          >
+            View Subscription
+          </Link>
         </div>
       </section>
     </div>

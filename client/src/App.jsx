@@ -35,6 +35,7 @@ const AcademicAnalytics = lazy(
   () => import("./pages/dashboard/AcademicAnalytics")
 );
 
+const PlatformChangePassword = lazy(() => import("./platform/pages/PlatformChangePassword"));
 const DeveloperLogin = lazy(() => import("./platform/pages/DeveloperLogin"));
 const DeveloperLayout = lazy(() => import("./platform/layouts/DeveloperLayout"));
 const DeveloperOverview = lazy(() => import("./platform/pages/overview/DeveloperOverview"));
@@ -81,6 +82,10 @@ const App = () => {
 
       {/* Developer platform routes */}
       <Route element={<PlatformProtectedRoute />}>
+        <Route
+            path="/platform/change-password"
+            element={<PlatformChangePassword />}
+          />
         <Route path="/platform" element={<DeveloperLayout />}>
           <Route index element={<DeveloperOverview />} />
 

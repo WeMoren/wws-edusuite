@@ -1,5 +1,6 @@
 import pool from "../config/db.js";
 import { getSubscriptionAccess } from "../services/subscriptionAccessService.js";
+import { enqueueNotification } from "../services/notificationService.js";
 
 export const getSchoolSubscription = async (req, res) => {
     try {
@@ -1036,23 +1037,84 @@ try {
     }
 
     const paymentUpdateResult = await client.query(
-        `
-        UPDATE subscription_payments
-        SET
-            status = 'success',
-            paid_at = NOW()
-        WHERE id = $1
-          AND school_id = $2
-          AND status = 'pending';
-        `,
-        [lockedPayment.id, schoolId]
-    );
+          `
+          UPDATE subscription_payments
+          SET
+              status = 'success',
+              paid_at = NOW()
+          WHERE id = $1
+            AND school_id = $2
+            AND status = 'pending'
+          RETURNING paid_at;
+          `,
+          [lockedPayment.id, schoolId]
+      );
 
-    if (paymentUpdateResult.rowCount !== 1) {
-        throw new Error(
-            "Payment verification did not update exactly one pending payment."
-        );
-    }
+      if (paymentUpdateResult.rowCount !== 1) {
+          throw new Error(
+              "Payment verification did not update exactly one pending payment."
+          );
+      }
+
+      const paidAt = paymentUpdateResult.rows[0].paid_at;
+
+      const schoolResult = await client.query(
+          `
+          SELECT name
+          FROM schools
+          WHERE id = $1;
+          `,
+          [schoolId]
+      );
+
+      if (schoolResult.rows.length !== 1) {
+          throw new Error(
+              "The school associated with the verified payment could not be found."
+          );
+      }
+
+      const principalsResult = await client.query(
+          `
+          SELECT DISTINCT
+              u.id,
+              u.first_name,
+              u.last_name,
+              u.email
+          FROM users u
+          INNER JOIN user_roles ur ON ur.user_id = u.id
+          INNER JOIN roles r ON r.id = ur.role_id
+          WHERE u.school_id = $1
+            AND u.status = 'active'
+            AND r.name = 'Principal'
+          ORDER BY u.email;
+          `,
+          [schoolId]
+      );
+
+      const paymentAmount = Number(lockedPayment.amount);
+
+      if (!Number.isFinite(paymentAmount)) {
+          throw new Error(
+              "The verified payment amount is invalid for notification."
+          );
+      }
+
+      for (const principal of principalsResult.rows) {
+          await enqueueNotification(client, {
+              schoolId,
+              eventType: "payment_confirmed",
+              eventKey: `payment-confirmed:${lockedPayment.id}`,
+              recipientEmail: principal.email,
+              payload: {
+                  recipientName: `${principal.first_name} ${principal.last_name}`,
+                  schoolName: schoolResult.rows[0].name,
+                  paymentReference: lockedPayment.payment_reference,
+                  currency: lockedPayment.currency,
+                  amount: paymentAmount,
+                  paidAt,
+              },
+          });
+      }
 
 
 

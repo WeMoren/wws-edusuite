@@ -1,3 +1,4 @@
+
 import pool from "../config/db.js";
 
 export const getSubscriptionAccess = async (schoolId) => {
@@ -7,6 +8,7 @@ export const getSubscriptionAccess = async (schoolId) => {
             s.id,
             s.status,
             s.trial_end,
+            s.trial_grace_extension_days,
             s.end_date,
             s.grace_period_end,
             settings.grace_period_days,
@@ -23,7 +25,12 @@ export const getSubscriptionAccess = async (schoolId) => {
                  AND s.trial_end IS NOT NULL
                  AND NOW() < (
                      s.trial_end
-                     + (settings.grace_period_days * INTERVAL '1 day')
+                     + (
+                         (
+                             settings.grace_period_days
+                             + s.trial_grace_extension_days
+                         ) * INTERVAL '1 day'
+                     )
                  )
                 THEN 'grace'
 
@@ -57,7 +64,12 @@ export const getSubscriptionAccess = async (schoolId) => {
                  AND s.trial_end IS NOT NULL
                 THEN
                     s.trial_end
-                    + (settings.grace_period_days * INTERVAL '1 day')
+                    + (
+                        (
+                            settings.grace_period_days
+                            + s.trial_grace_extension_days
+                        ) * INTERVAL '1 day'
+                    )
 
                 WHEN s.status IN ('active', 'expired')
                 THEN s.grace_period_end
@@ -75,7 +87,12 @@ export const getSubscriptionAccess = async (schoolId) => {
                  AND s.trial_end IS NOT NULL
                 THEN
                     s.trial_end
-                    + (settings.grace_period_days * INTERVAL '1 day')
+                    + (
+                        (
+                            settings.grace_period_days
+                            + s.trial_grace_extension_days
+                        ) * INTERVAL '1 day'
+                    )
 
                 WHEN s.status IN ('active', 'expired')
                  AND s.end_date IS NOT NULL
@@ -138,6 +155,7 @@ export const getSubscriptionAccess = async (schoolId) => {
                 )
             )
             : 0;
+
     return {
         state: subscription.access_state,
         allowed: subscription.access_state !== "restricted",
