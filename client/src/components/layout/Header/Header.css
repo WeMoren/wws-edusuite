@@ -20,12 +20,13 @@
   min-width: 0;
 }
 
-.header__logo h2 {
-  margin: 0;
-  font-size: 1.3rem;
-  font-weight: 700;
-  white-space: nowrap;
-  color:  #2563eb;
+.header__logo img {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: 48px;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .header__menu-toggle {
@@ -139,6 +140,11 @@
     gap: 0.65rem;
   }
 
+  .header__logo img {
+    width: 125px;
+    height: 42px;
+  }
+
   .header__menu-toggle {
     display: flex;
     align-items: center;
@@ -147,15 +153,7 @@
     height: 35px;
   }
 
-  .header__logo h2 {
-    font-size: 1.05rem;
-  }
-
-  .header__brand   .header__logo h2{
-    font-size: 0.8rem;
-  }
-
-  .header__actions {
+.header__brand .header__actions {
     gap: 0.5rem;
   }
 
@@ -184,11 +182,7 @@
     gap: 0.45rem;
   }
 
-  .header__logo h2 {
-    font-size: 0.95rem;
-  }
-
-  .header__actions {
+.header__actions {
     gap: 0.35rem;
   }
 

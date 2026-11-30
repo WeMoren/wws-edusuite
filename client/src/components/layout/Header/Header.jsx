@@ -2,6 +2,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../../auth/AuthContext";
+import logo from "../../../assets/wws-edusuite-logo.png";
 import "./Header.css";
 
 const Header = ({ onMenuToggle }) => {
@@ -29,7 +30,7 @@ const Header = ({ onMenuToggle }) => {
         </button>
 
         <div className="header__logo">
-          <h2>WWS-EduSuite</h2>
+          <img src={logo} alt="WWS-EduSuite" />
         </div>
       </div>
 
