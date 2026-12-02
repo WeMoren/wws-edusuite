@@ -77,3 +77,26 @@
   background: #2563eb;
   color: #ffffff;
 }
+/* School app dark theme */
+.school-app[data-theme="dark"] .confirm-dialog {
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.school-app[data-theme="dark"] .confirm-dialog__cancel {
+  background: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .confirm-dialog__delete {
+  background: rgba(248, 113, 113, 0.14);
+  color: #fca5a5;
+}
+
+.school-app[data-theme="dark"] .confirm-dialog__error {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}

@@ -1,18 +1,22 @@
-
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { Bell, Moon, Sun } from "lucide-react";
 import { useAuth } from "../../../auth/AuthContext";
+import { useTheme } from "../../../context/ThemeContext";
 import logo from "../../../assets/wws-edusuite-logo.png";
 import "./Header.css";
 
 const Header = ({ onMenuToggle }) => {
   const { currentUser, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const handleLogout = () => {
     logout();
     navigate("/login");
   };
+
+  const isDark = theme === "dark";
 
   return (
     <header className="header">
@@ -35,8 +39,18 @@ const Header = ({ onMenuToggle }) => {
       </div>
 
       <div className="header__actions">
+        <button
+          type="button"
+          className="header__theme-toggle"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+          title={`Switch to ${isDark ? "light" : "dark"} mode`}
+        >
+          {isDark ? <Sun size={19} /> : <Moon size={19} />}
+        </button>
+
         <button type="button" aria-label="Notifications">
-          🔔
+          <Bell size={19} />
         </button>
 
         <div className="header__profile">

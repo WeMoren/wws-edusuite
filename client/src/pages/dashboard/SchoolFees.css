@@ -1,116 +1,188 @@
-.school-fees {
+.school-app .school-fees {
+    --fees-panel: #ffffff;
+    --fees-panel-soft: #f8fafc;
+    --fees-panel-muted: #f1f5f9;
+    --fees-border: #e2e8f0;
+    --fees-text: #172033;
+    --fees-heading: #172554;
+    --fees-muted: #64748b;
+    --fees-subtle: #94a3b8;
+    --fees-accent: #2563eb;
+    --fees-accent-hover: #1d4ed8;
+    --fees-accent-soft: #eff6ff;
+    --fees-success-bg: #ecfdf3;
+    --fees-success-text: #027a48;
+    --fees-neutral-bg: #f1f5f9;
+    --fees-neutral-text: #64748b;
+    --fees-danger: #b91c1c;
+    --fees-danger-bg: #fef2f2;
+    --fees-danger-border: #fecaca;
+    --fees-shadow: 0 4px 16px rgb(15 23 42 / 4%);
     display: flex;
     flex-direction: column;
     gap: 24px;
     width: 100%;
     min-width: 0;
-    color: #172033;
+    color: var(--fees-text);
 }
 
-.school-fees *,
-.school-fees *::before,
-.school-fees *::after {
+.school-app[data-theme="dark"] .school-fees {
+    --fees-panel: #14213a;
+    --fees-panel-soft: #1b2945;
+    --fees-panel-muted: #22334d;
+    --fees-border: #34445d;
+    --fees-text: #e8eef8;
+    --fees-heading: #eff6ff;
+    --fees-muted: #a8b3c7;
+    --fees-subtle: #8293ac;
+    --fees-accent: #60a5fa;
+    --fees-accent-hover: #93c5fd;
+    --fees-accent-soft: rgb(37 99 235 / 17%);
+    --fees-success-bg: rgb(34 197 94 / 13%);
+    --fees-success-text: #86efac;
+    --fees-neutral-bg: #263650;
+    --fees-neutral-text: #b8c4d8;
+    --fees-danger: #fca5a5;
+    --fees-danger-bg: rgb(127 29 29 / 20%);
+    --fees-danger-border: #7f3945;
+    --fees-shadow: 0 10px 28px rgb(0 0 0 / 15%);
+}
+
+.school-app .school-fees *,
+.school-app .school-fees *::before,
+.school-app .school-fees *::after {
     box-sizing: border-box;
 }
 
-.school-fees button,
-.school-fees input,
-.school-fees select {
+.school-app .school-fees button,
+.school-app .school-fees input,
+.school-app .school-fees select {
     font: inherit;
 }
 
-.school-fees button {
+.school-app .school-fees button {
     cursor: pointer;
 }
 
-.school-fees button:disabled {
+.school-app .school-fees button:disabled {
     cursor: not-allowed;
-    opacity: 0.58;
+    opacity: 0.55;
 }
 
-.school-fees__header {
+.school-app .school-fees button:focus-visible,
+.school-app .school-fees input:focus-visible,
+.school-app .school-fees select:focus-visible {
+    outline: 3px solid rgb(37 99 235 / 22%);
+    outline-offset: 2px;
+}
+
+.school-app .school-fees__header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 20px;
 }
 
-.school-fees__eyebrow {
+.school-app .school-fees__eyebrow {
     margin: 0 0 8px;
-    color: #2563eb;
+    color: var(--fees-accent);
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.11em;
 }
 
-.school-fees__header h1 {
+.school-app .school-fees__header h1 {
     margin: 0;
-    color: #111827;
+    color: var(--fees-heading);
     font-size: clamp(1.65rem, 3vw, 2rem);
+    font-weight: 800;
     letter-spacing: -0.035em;
 }
 
-.school-fees__subtitle {
+.school-app .school-fees__subtitle {
     max-width: 650px;
     margin: 9px 0 0;
-    color: #64748b;
+    color: var(--fees-muted);
     font-size: 0.94rem;
     line-height: 1.6;
 }
 
-.school-fees__summary {
+.school-app .school-fees__summary {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
 
-.school-fees__summary-card {
+.school-app .school-fees__summary-card {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 15px;
     min-width: 0;
+    overflow: hidden;
     padding: 20px;
-    border: 1px solid #e5eaf2;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 3px 12px rgb(15 23 42 / 3%);
+    border: 1px solid var(--fees-border);
+    border-radius: 15px;
+    background: var(--fees-panel);
+    box-shadow: var(--fees-shadow);
+    transition: border-color 160ms ease, transform 160ms ease;
 }
 
-.school-fees__summary-icon {
+.school-app .school-fees__summary-card:first-child {
+    border-left: 3px solid #3b82f6;
+}
+
+.school-app .school-fees__summary-card:last-child {
+    border-left: 3px solid #10b981;
+}
+
+.school-app .school-fees__summary-card:hover {
+    border-color: var(--fees-accent);
+    transform: translateY(-2px);
+}
+
+.school-app .school-fees__summary-icon {
     display: grid;
-    flex: 0 0 44px;
-    width: 44px;
-    height: 44px;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
     place-items: center;
-    border-radius: 12px;
-    background: #eff6ff;
-    color: #2563eb;
+    border-radius: 13px;
+    background: var(--fees-accent-soft);
+    color: var(--fees-accent);
     font-size: 1.35rem;
     font-weight: 800;
 }
 
-.school-fees__summary-card p {
+.school-app .school-fees__summary-card:last-child .school-fees__summary-icon {
+    background: var(--fees-success-bg);
+    color: var(--fees-success-text);
+}
+
+.school-app .school-fees__summary-card p {
     margin: 0 0 5px;
-    color: #64748b;
+    color: var(--fees-muted);
     font-size: 0.84rem;
+    font-weight: 550;
 }
 
-.school-fees__summary-card strong {
-    color: #111827;
-    font-size: 1.55rem;
-    font-weight: 750;
+.school-app .school-fees__summary-card strong {
+    color: var(--fees-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.2;
 }
 
-.school-fees__panel {
+.school-app .school-fees__panel {
     min-width: 0;
-    padding: 24px;
-    border: 1px solid #e5eaf2;
+    padding: 25px;
+    border: 1px solid var(--fees-border);
     border-radius: 16px;
-    background: #fff;
-    box-shadow: 0 3px 12px rgb(15 23 42 / 3%);
+    background: var(--fees-panel);
+    box-shadow: var(--fees-shadow);
 }
 
-.school-fees__panel-heading {
+.school-app .school-fees__panel-heading {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -118,71 +190,84 @@
     margin-bottom: 24px;
 }
 
-.school-fees__panel-heading h2 {
+.school-app .school-fees__panel-heading h2 {
     margin: 0;
-    color: #172033;
+    color: var(--fees-heading);
     font-size: 1.1rem;
-    font-weight: 750;
+    font-weight: 800;
+    letter-spacing: -0.015em;
 }
 
-.school-fees__panel-heading p {
+.school-app .school-fees__panel-heading p {
     margin: 7px 0 0;
-    color: #718096;
+    color: var(--fees-muted);
     font-size: 0.85rem;
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
-.school-fees__form-grid {
+.school-app .school-fees__form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 19px;
 }
 
-.school-fees__form-grid label,
-.school-fees__item-row label {
+.school-app .school-fees__form-grid label,
+.school-app .school-fees__item-row label {
     display: flex;
     flex-direction: column;
     gap: 8px;
     min-width: 0;
-    color: #344054;
+    color: var(--fees-text);
     font-size: 0.84rem;
     font-weight: 650;
 }
 
-.school-fees__form-grid input,
-.school-fees__form-grid select,
-.school-fees__item-row input,
-.school-fees__search {
+.school-app .school-fees__form-grid input,
+.school-app .school-fees__form-grid select,
+.school-app .school-fees__item-row input,
+.school-app .school-fees__search {
     width: 100%;
     min-width: 0;
-    min-height: 44px;
-    padding: 10px 12px;
-    border: 1px solid #d8e0eb;
-    border-radius: 9px;
+    min-height: 45px;
+    padding: 10px 13px;
+    border: 1px solid var(--fees-border);
+    border-radius: 10px;
     outline: none;
-    background: #fff;
-    color: #172033;
+    background: var(--fees-panel);
+    color: var(--fees-text);
     font-size: 0.9rem;
-    font-weight: 400;
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+    font-weight: 450;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
 
-.school-fees__form-grid input:focus,
-.school-fees__form-grid select:focus,
-.school-fees__item-row input:focus,
-.school-fees__search:focus {
-    border-color: #2563eb;
+.school-app .school-fees__form-grid input::placeholder,
+.school-app .school-fees__item-row input::placeholder,
+.school-app .school-fees__search::placeholder {
+    color: var(--fees-subtle);
+}
+
+.school-app .school-fees__form-grid input:focus,
+.school-app .school-fees__form-grid select:focus,
+.school-app .school-fees__item-row input:focus,
+.school-app .school-fees__search:focus {
+    border-color: var(--fees-accent);
     box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
 }
 
-.school-fees__form-grid input:disabled,
-.school-fees__form-grid select:disabled,
-.school-fees__item-row input:disabled {
-    background: #f8fafc;
-    color: #64748b;
+.school-app .school-fees__form-grid input:disabled,
+.school-app .school-fees__form-grid select:disabled,
+.school-app .school-fees__item-row input:disabled {
+    background: var(--fees-panel-muted);
+    color: var(--fees-muted);
+    cursor: not-allowed;
 }
 
-.school-fees__items-heading {
+.school-app[data-theme="dark"] .school-fees__form-grid select,
+.school-app[data-theme="dark"] .school-fees__pagination-controls select {
+    color-scheme: dark;
+}
+
+.school-app .school-fees__items-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -190,416 +275,443 @@
     margin: 30px 0 14px;
 }
 
-.school-fees__items-heading h3 {
+.school-app .school-fees__items-heading h3 {
     margin: 0;
+    color: var(--fees-heading);
     font-size: 0.96rem;
-    font-weight: 750;
+    font-weight: 800;
 }
 
-.school-fees__items-heading p {
+.school-app .school-fees__items-heading p {
     margin: 5px 0 0;
-    color: #718096;
+    color: var(--fees-muted);
     font-size: 0.82rem;
 }
 
-.school-fees__items {
+.school-app .school-fees__items {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
 }
 
-.school-fees__item-row {
+.school-app .school-fees__item-row {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(140px, 0.8fr) 38px;
+    grid-template-columns: minmax(0, 1.5fr) minmax(140px, 0.8fr) 40px;
     align-items: end;
-    gap: 12px;
-    padding: 14px;
-    border: 1px solid #e7ecf3;
-    border-radius: 11px;
-    background: #fbfcfe;
+    gap: 13px;
+    padding: 15px;
+    border: 1px solid var(--fees-border);
+    border-radius: 12px;
+    background: var(--fees-panel-soft);
+    transition: border-color 160ms ease, background 160ms ease;
 }
 
-.school-fees__item-row label span {
-    color: #64748b;
+.school-app .school-fees__item-row:focus-within {
+    border-color: var(--fees-accent);
+}
+
+.school-app .school-fees__item-row label span {
+    color: var(--fees-muted);
     font-size: 0.77rem;
-    font-weight: 650;
+    font-weight: 700;
 }
 
-.school-fees__remove-button {
+.school-app .school-fees__remove-button {
     display: grid;
-    width: 38px;
-    height: 44px;
+    width: 40px;
+    height: 45px;
     place-items: center;
-    border: 1px solid #fecaca;
-    border-radius: 9px;
-    background: #fff;
-    color: #b91c1c;
+    border: 1px solid var(--fees-danger-border);
+    border-radius: 10px;
+    background: var(--fees-danger-bg);
+    color: var(--fees-danger);
     font-size: 1.4rem;
+    transition: background 150ms ease, transform 150ms ease;
 }
 
-.school-fees__remove-button:hover:not(:disabled) {
-    background: #fef2f2;
+.school-app .school-fees__remove-button:hover:not(:disabled) {
+    background: var(--fees-danger-border);
+    transform: translateY(-1px);
 }
 
-.school-fees__total {
+.school-app .school-fees__total {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
     margin-top: 20px;
-    padding: 18px;
-    border: 1px solid #dbeafe;
-    border-radius: 11px;
-    background: #f5f9ff;
+    padding: 18px 20px;
+    border: 1px solid rgb(59 130 246 / 25%);
+    border-radius: 12px;
+    background: var(--fees-accent-soft);
 }
 
-.school-fees__total span {
-    color: #344054;
+.school-app .school-fees__total span {
+    color: var(--fees-text);
     font-size: 0.9rem;
-    font-weight: 650;
+    font-weight: 700;
 }
 
-.school-fees__total strong {
-    color: #1d4ed8;
+.school-app .school-fees__total strong {
+    color: var(--fees-accent);
     font-size: clamp(1.15rem, 3vw, 1.5rem);
-    font-weight: 800;
+    font-weight: 850;
     text-align: right;
 }
 
-.school-fees__current-toggle {
+.school-app .school-fees__current-toggle {
     display: flex;
     align-items: flex-start;
     gap: 11px;
-    margin-top: 20px;
+    margin-top: 21px;
     cursor: pointer;
 }
 
-.school-fees__current-toggle input {
+.school-app .school-fees__current-toggle input {
+    flex: 0 0 auto;
     width: 17px;
     height: 17px;
     margin: 2px 0 0;
-    accent-color: #2563eb;
+    accent-color: var(--fees-accent);
+    cursor: pointer;
 }
 
-.school-fees__current-toggle span {
+.school-app .school-fees__current-toggle span {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-.school-fees__current-toggle strong {
-    color: #344054;
+.school-app .school-fees__current-toggle strong {
+    color: var(--fees-text);
     font-size: 0.87rem;
 }
 
-.school-fees__current-toggle small {
-    color: #718096;
+.school-app .school-fees__current-toggle small {
+    color: var(--fees-muted);
     font-size: 0.8rem;
     line-height: 1.5;
 }
 
-.school-fees__form-actions {
+.school-app .school-fees__form-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 10px;
-    margin-top: 24px;
+    margin-top: 25px;
+    padding-top: 19px;
+    border-top: 1px solid var(--fees-border);
 }
 
-.school-fees__primary-button,
-.school-fees__secondary-button {
+.school-app .school-fees__primary-button,
+.school-app .school-fees__secondary-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 42px;
     padding: 10px 16px;
     border: 1px solid transparent;
-    border-radius: 9px;
+    border-radius: 10px;
     font-size: 0.86rem;
-    font-weight: 700;
-    transition: background 150ms ease, border-color 150ms ease;
+    font-weight: 750;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
-.school-fees__primary-button {
-    background: #2563eb;
-    color: #fff;
+.school-app .school-fees__primary-button {
+    background: var(--fees-accent);
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgb(37 99 235 / 16%);
 }
 
-.school-fees__primary-button:hover:not(:disabled) {
-    background: #1d4ed8;
+.school-app .school-fees__primary-button:hover:not(:disabled) {
+    background: var(--fees-accent-hover);
+    transform: translateY(-1px);
 }
 
-.school-fees__secondary-button {
-    border-color: #d8e0eb;
-    background: #fff;
-    color: #344054;
+.school-app .school-fees__secondary-button {
+    border-color: var(--fees-border);
+    background: var(--fees-panel);
+    color: var(--fees-text);
 }
 
-.school-fees__secondary-button:hover:not(:disabled) {
-    border-color: #b8c5d6;
-    background: #f8fafc;
+.school-app .school-fees__secondary-button:hover:not(:disabled) {
+    border-color: var(--fees-accent);
+    background: var(--fees-accent-soft);
+    color: var(--fees-accent);
 }
 
-.school-fees__text-button,
-.school-fees__danger-text {
+.school-app .school-fees__text-button,
+.school-app .school-fees__danger-text {
     padding: 5px 0;
     border: 0;
     background: transparent;
     font-size: 0.83rem;
-    font-weight: 700;
+    font-weight: 750;
 }
 
-.school-fees__text-button {
-    color: #2563eb;
+.school-app .school-fees__text-button {
+    color: var(--fees-accent);
 }
 
-.school-fees__danger-text {
-    color: #b91c1c;
+.school-app .school-fees__danger-text {
+    color: var(--fees-danger);
 }
 
-.school-fees__text-button:hover:not(:disabled),
-.school-fees__danger-text:hover:not(:disabled) {
+.school-app .school-fees__text-button:hover:not(:disabled),
+.school-app .school-fees__danger-text:hover:not(:disabled) {
     text-decoration: underline;
 }
 
-.school-fees__list-heading {
+.school-app .school-fees__list-heading {
     align-items: center;
 }
 
-.school-fees__search {
-    max-width: 300px;
+.school-app .school-fees__search {
+    max-width: 310px;
 }
 
-.school-fees__table-wrap {
+.school-app .school-fees__table-wrap {
     width: 100%;
     overflow-x: auto;
+    border: 1px solid var(--fees-border);
+    border-radius: 11px;
+    scrollbar-color: var(--fees-subtle) transparent;
 }
 
-.school-fees__pagination {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding: 1rem 0;
-    border-top: 1px solid #e5e7eb;
-}
-
-.school-fees__pagination-summary {
-    margin: 0;
-    color: #64748b;
-    font-size: 0.9rem;
-}
-
-.school-fees__pagination-controls {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-}
-
-.school-fees__pagination-controls label {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: #475569;
-    font-size: 0.9rem;
-}
-
-.school-fees__pagination-controls select {
-    padding: 0.5rem;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    background: #fff;
-}
-
-.school-fees__pagination-controls button {
-    padding: 0.5rem 0.85rem;
-    border: 1px solid #2563eb;
-    border-radius: 6px;
-    background: #2563eb;
-    color: #fff;
-    cursor: pointer;
-    transition: background 0.2s ease;
-}
-
-.school-fees__pagination-controls button:hover:not(:disabled) {
-    background: #1d4ed8;
-    border-color: #1d4ed8;
-}
-
-.school-fees__pagination-controls button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.school-fees__pagination-controls span {
-    color: #475569;
-    font-size: 0.9rem;
-}
-
-.school-fees__table {
+.school-app .school-fees__table {
     width: 100%;
+    min-width: 760px;
     border-collapse: collapse;
     text-align: left;
     white-space: nowrap;
 }
 
-.school-fees__table th {
-    padding: 13px 14px;
-    border-bottom: 1px solid #e5eaf2;
-    background: #f8fafc;
-    color: #64748b;
-    font-size: 0.73rem;
-    font-weight: 750;
-    letter-spacing: 0.025em;
+.school-app .school-fees__table th {
+    padding: 14px;
+    border-bottom: 1px solid var(--fees-border);
+    background: var(--fees-panel-soft);
+    color: var(--fees-muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.045em;
     text-transform: uppercase;
 }
 
-.school-fees__table th:first-child {
-    border-radius: 8px 0 0 8px;
-}
-
-.school-fees__table th:last-child {
-    border-radius: 0 8px 8px 0;
-}
-
-.school-fees__table td {
-    padding: 17px 14px;
-    border-bottom: 1px solid #edf1f6;
-    color: #475467;
+.school-app .school-fees__table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--fees-border);
+    color: var(--fees-muted);
     font-size: 0.84rem;
     vertical-align: middle;
 }
 
-.school-fees__table tbody tr:last-child td {
+.school-app .school-fees__table tbody tr:last-child td {
     border-bottom: 0;
 }
 
-.school-fees__table tbody tr:hover {
-    background: #fbfdff;
+.school-app .school-fees__table tbody tr {
+    transition: background 140ms ease;
 }
 
-.school-fees__table td:first-child strong,
-.school-fees__table td:first-child small,
-.school-fees__table td:nth-child(2) span,
-.school-fees__table td:nth-child(2) small {
+.school-app .school-fees__table tbody tr:hover {
+    background: var(--fees-panel-soft);
+}
+
+.school-app .school-fees__table td:first-child strong,
+.school-app .school-fees__table td:first-child small,
+.school-app .school-fees__table td:nth-child(2) span,
+.school-app .school-fees__table td:nth-child(2) small {
     display: block;
 }
 
-.school-fees__table td:first-child strong {
+.school-app .school-fees__table td:first-child strong {
     max-width: 220px;
     overflow: hidden;
-    color: #172033;
-    font-weight: 700;
+    color: var(--fees-heading);
+    font-weight: 750;
     text-overflow: ellipsis;
 }
 
-.school-fees__table td small {
+.school-app .school-fees__table td small {
     margin-top: 5px;
-    color: #8793a5;
+    color: var(--fees-subtle);
     font-size: 0.75rem;
 }
 
-.school-fees__table td:nth-child(2) span {
-    color: #344054;
-    font-weight: 600;
+.school-app .school-fees__table td:nth-child(2) span {
+    color: var(--fees-text);
+    font-weight: 650;
 }
 
-.school-fees__amount {
-    color: #172033 !important;
-    font-weight: 750;
+.school-app .school-fees__amount {
+    color: var(--fees-heading) !important;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
 }
 
-.school-fees__status {
+.school-app .school-fees__status {
     display: inline-flex;
     align-items: center;
-    padding: 5px 9px;
+    justify-content: center;
+    min-width: 68px;
+    padding: 5px 10px;
     border-radius: 999px;
     font-size: 0.73rem;
-    font-weight: 750;
+    font-weight: 800;
 }
 
-.school-fees__status--current {
-    background: #ecfdf3;
-    color: #027a48;
+.school-app .school-fees__status--current {
+    background: var(--fees-success-bg);
+    color: var(--fees-success-text);
 }
 
-.school-fees__status--inactive {
-    background: #f2f4f7;
-    color: #667085;
+.school-app .school-fees__status--inactive {
+    background: var(--fees-neutral-bg);
+    color: var(--fees-neutral-text);
 }
 
-.school-fees__row-actions {
+.school-app .school-fees__row-actions {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 15px;
 }
 
-.school-fees__state {
+.school-app .school-fees__pagination {
     display: flex;
-    min-height: 200px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 17px 2px 2px;
+    margin-top: 15px;
+    border-top: 1px solid var(--fees-border);
+}
+
+.school-app .school-fees__pagination-summary {
+    margin: 0;
+    color: var(--fees-muted);
+    font-size: 0.84rem;
+}
+
+.school-app .school-fees__pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.school-app .school-fees__pagination-controls label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--fees-muted);
+    font-size: 0.83rem;
+}
+
+.school-app .school-fees__pagination-controls select {
+    min-height: 36px;
+    padding: 6px 9px;
+    border: 1px solid var(--fees-border);
+    border-radius: 8px;
+    background: var(--fees-panel);
+    color: var(--fees-text);
+}
+
+.school-app .school-fees__pagination-controls button {
+    min-height: 36px;
+    padding: 7px 12px;
+    border: 1px solid var(--fees-border);
+    border-radius: 8px;
+    background: var(--fees-panel);
+    color: var(--fees-text);
+    font-size: 0.82rem;
+    font-weight: 650;
+    transition: border-color 150ms ease, background 150ms ease;
+}
+
+.school-app .school-fees__pagination-controls button:hover:not(:disabled) {
+    border-color: var(--fees-accent);
+    background: var(--fees-accent-soft);
+    color: var(--fees-accent);
+}
+
+.school-app .school-fees__pagination-controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.school-app .school-fees__pagination-controls span {
+    color: var(--fees-muted);
+    font-size: 0.83rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.school-app .school-fees__state {
+    display: flex;
+    min-height: 210px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 30px 16px;
+    padding: 32px 16px;
     text-align: center;
 }
 
-.school-fees__state h3 {
-    margin: 12px 0 0;
-    color: #344054;
+.school-app .school-fees__state h3 {
+    margin: 13px 0 0;
+    color: var(--fees-heading);
     font-size: 1rem;
+    font-weight: 750;
 }
 
-.school-fees__state p {
+.school-app .school-fees__state p {
     max-width: 440px;
     margin: 8px 0 0;
-    color: #718096;
+    color: var(--fees-muted);
     font-size: 0.87rem;
     line-height: 1.6;
 }
 
-.school-fees__state .school-fees__primary-button {
-    margin-top: 16px;
+.school-app .school-fees__state .school-fees__primary-button {
+    margin-top: 17px;
 }
 
-.school-fees__spinner {
-    width: 30px;
-    height: 30px;
-    border: 3px solid #dbeafe;
-    border-top-color: #2563eb;
+.school-app .school-fees__spinner {
+    width: 31px;
+    height: 31px;
+    border: 3px solid var(--fees-accent-soft);
+    border-top-color: var(--fees-accent);
     border-radius: 50%;
     animation: school-fees-spin 0.8s linear infinite;
 }
 
-.school-fees__empty-icon {
+.school-app .school-fees__empty-icon {
     display: grid;
-    width: 48px;
-    height: 48px;
+    width: 50px;
+    height: 50px;
     place-items: center;
-    border-radius: 14px;
-    background: #eff6ff;
-    color: #2563eb;
+    border: 1px solid var(--fees-border);
+    border-radius: 15px;
+    background: var(--fees-accent-soft);
+    color: var(--fees-accent);
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 850;
 }
 
-.school-fees__error {
+.school-app .school-fees__error {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 14px;
-    padding: 13px 15px;
-    border: 1px solid #fecaca;
-    border-radius: 10px;
-    background: #fef2f2;
-    color: #991b1b;
+    padding: 14px 16px;
+    border: 1px solid var(--fees-danger-border);
+    border-radius: 11px;
+    background: var(--fees-danger-bg);
+    color: var(--fees-danger);
     font-size: 0.87rem;
     line-height: 1.5;
 }
 
-.school-fees__error button {
+.school-app .school-fees__error button {
     flex: 0 0 auto;
     padding: 0 3px;
     border: 0;
@@ -608,9 +720,9 @@
     font-size: 1.25rem;
 }
 
-.school-fees__footnote {
+.school-app .school-fees__footnote {
     margin: -8px 0 0;
-    color: #718096;
+    color: var(--fees-muted);
     font-size: 0.8rem;
     line-height: 1.6;
 }
@@ -622,100 +734,180 @@
 }
 
 @media (max-width: 900px) {
-    .school-fees__panel {
-        padding: 20px;
+    .school-app .school-fees__panel {
+        padding: 21px;
     }
 
-    .school-fees__list-heading {
+    .school-app .school-fees__list-heading {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .school-fees__search {
+    .school-app .school-fees__search {
         max-width: none;
     }
 }
 
 @media (max-width: 600px) {
-    .school-fees {
-        gap: 17px;
+    .school-app .school-fees {
+        gap: 18px;
     }
 
-    .school-fees__header {
-        align-items: flex-start;
+    .school-app .school-fees__header {
+        align-items: center;
         flex-direction: column;
+        text-align: center;
     }
 
-    .school-fees__summary {
-        grid-template-columns: 1fr;
+    .school-app .school-fees__header > div {
+        width: 100%;
+    }
+
+    .school-app .school-fees__header .school-fees__secondary-button {
+        align-self: center;
+    }
+
+    .school-app .school-fees__subtitle {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .school-app .school-fees__summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
-    .school-fees__summary-card {
-        padding: 15px;
-    }
-
-    .school-fees__panel {
-        padding: 16px;
-        border-radius: 12px;
-    }
-
-    .school-fees__panel-heading {
+    .school-app .school-fees__summary-card {
         align-items: flex-start;
         flex-direction: column;
-        margin-bottom: 19px;
+        gap: 10px;
+        padding: 14px;
     }
 
-    .school-fees__form-grid {
+    .school-app .school-fees__summary-icon {
+        width: 39px;
+        height: 39px;
+        flex-basis: 39px;
+        border-radius: 11px;
+        font-size: 1.15rem;
+    }
+
+    .school-app .school-fees__summary-card p {
+        font-size: 0.76rem;
+        line-height: 1.4;
+    }
+
+    .school-app .school-fees__summary-card strong {
+        font-size: 1.35rem;
+    }
+
+    .school-app .school-fees__panel {
+        padding: 17px;
+        border-radius: 13px;
+    }
+
+    .school-app .school-fees__panel-heading {
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .school-app .school-fees__panel-heading > div {
+        width: 100%;
+    }
+
+    .school-app .school-fees__form-grid {
         grid-template-columns: 1fr;
-        gap: 15px;
+        gap: 16px;
+        text-align: left;
     }
 
-    .school-fees__item-row {
-        grid-template-columns: minmax(0, 1fr) 38px;
-        gap: 12px;
+    .school-app .school-fees__items-heading {
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
     }
 
-    .school-fees__item-row label:first-child {
+    .school-app .school-fees__item-row {
+        grid-template-columns: minmax(0, 1fr) 40px;
+        gap: 11px;
+        padding: 13px;
+    }
+
+    .school-app .school-fees__item-row label:first-child {
         grid-column: 1 / -1;
     }
 
-    .school-fees__item-row label:nth-child(2) {
+    .school-app .school-fees__item-row label:nth-child(2) {
         grid-column: 1;
     }
 
-    .school-fees__remove-button {
+    .school-app .school-fees__remove-button {
         grid-column: 2;
         grid-row: 2;
     }
 
-    .school-fees__items-heading {
-        align-items: flex-start;
-    }
-
-    .school-fees__total {
-        align-items: flex-start;
+    .school-app .school-fees__total {
+        align-items: center;
         flex-direction: column;
-        gap: 8px;
+        gap: 7px;
+        text-align: center;
     }
 
-    .school-fees__total strong {
-        text-align: left;
+    .school-app .school-fees__total strong {
+        text-align: center;
     }
 
-    .school-fees__form-actions {
+    .school-app .school-fees__form-actions {
         flex-direction: column-reverse;
     }
 
-    .school-fees__form-actions button {
+    .school-app .school-fees__form-actions button {
         width: 100%;
+    }
+
+    .school-app .school-fees__pagination {
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .school-app .school-fees__pagination-controls {
+        justify-content: center;
+    }
+
+    .school-app .school-fees__footnote {
+        margin-top: 0;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .school-app .school-fees__summary {
+        grid-template-columns: 1fr;
+    }
+
+    .school-app .school-fees__summary-card {
+        align-items: center;
+        flex-direction: row;
+        text-align: left;
+    }
+
+    .school-app .school-fees__pagination-controls {
+        gap: 7px;
+    }
+
+    .school-app .school-fees__pagination-controls label {
+        width: 100%;
+        justify-content: center;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .school-fees *,
-    .school-fees *::before,
-    .school-fees *::after {
+    .school-app .school-fees *,
+    .school-app .school-fees *::before,
+    .school-app .school-fees *::after {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;

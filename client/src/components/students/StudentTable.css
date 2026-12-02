@@ -1,92 +1,152 @@
-.student-table{
-    background: #ffffff;
-    padding: 1.5rem;
-    border-radius: 12px;
-    border: 1px solid #e5e7eb;
+.student-table {
+  width: 100%;
+  min-width: 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
 }
 
-.student-table table{
-    width: 100%;
-    border-collapse: collapse;
+.student-table table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--text-primary);
 }
 
 .student-table th,
-.student-table td{
-    padding: 0.9rem;
-    text-align: left;
-    border-bottom: 1px solid #e5e7eb;
+.student-table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
 }
-.student-table th{
-    background: #f8fafc;
-    font-weight: 600;
+
+.student-table th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.student-table tbody tr {
+  background: var(--surface);
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.student-table tbody tr:hover {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.student-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .student-table__empty {
   padding: 2rem;
   text-align: center;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 1rem;
 }
 
+.student-table__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
 
 .student-table__actions button {
-  border: none;
-  border-radius: 6px;
   padding: 0.45rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
   font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-  .student-table__actions .student-table__edit {
-  background: #e0f2fe;
-  color: #0369a1;
+.student-table__actions button:hover {
+  transform: translateY(-1px);
 }
 
-  .student-table__actions .student-table__delete {
-  background: #fee2e2;
-  color: #b91c1c;
+.student-table__actions button:focus-visible,
+.student-table__name:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
+.student-table__edit {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.student-table__edit:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.student-table__delete {
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 25%, transparent);
+}
+
+.student-table__delete:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
 
 .student-table__name {
   padding: 0;
   border: none;
-
   background: none;
-  color: blue;
-
+  color: var(--accent);
   font: inherit;
   font-weight: 600;
-
   cursor: pointer;
   text-align: left;
   text-decoration: underline;
-  transition: color 0.2s ease;
+  text-underline-offset: 3px;
+  transition: color 0.18s ease;
 }
 
 .student-table__name:hover {
-  color: #00a8c7;
-  text-decoration: underline;
+  color: var(--accent-hover);
 }
 
-
-
-.student-table__payment-status {
+/* Payment and academic status badges */
+.student-table__payment-status,
+.student-table__academic-status {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.75rem;
+  justify-content: center;
+  padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
-.student-table__payment-status--paid {
+.student-table__payment-status--paid,
+.student-table__academic-status--active {
   color: #166534;
   background: #dcfce7;
 }
 
-.student-table__payment-status--partially_paid {
+.student-table__payment-status--partially_paid,
+.student-table__academic-status--transferred {
   color: #92400e;
   background: #fef3c7;
 }
@@ -96,28 +156,9 @@
   background: #fee2e2;
 }
 
-.student-table__payment-status--unavailable {
-  color: #475569;
-  background: #e2e8f0;
-}
-
-
-.student-table__academic-status {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.student-table__academic-status--active {
-  color: #166534;
-  background: #dcfce7;
-}
-
-.student-table__academic-status--inactive {
+.student-table__payment-status--unavailable,
+.student-table__academic-status--inactive,
+.student-table__academic-status--unknown {
   color: #475569;
   background: #e2e8f0;
 }
@@ -127,92 +168,85 @@
   background: #dbeafe;
 }
 
-.student-table__academic-status--transferred {
-  color: #92400e;
-  background: #fef3c7;
-}
-
-.student-table__academic-status--unknown {
-  color: #475569;
-  background: #e2e8f0;
-}
-
-
-/* Mobile Table */
+/* Mobile cards */
 @media (max-width: 768px) {
-    .student-table {
-        padding: 1rem;
-        overflow: hidden;
-    }
+  .student-table {
+    padding: 0.85rem;
+    overflow: visible;
+    border-radius: 10px;
+  }
 
-    .student-table table,
-    .student-table tbody {
-        display: block;
-        width: 100%;
-    }
+  .student-table table,
+  .student-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
 
-    .student-table thead {
-        display: none;
-    }
+  .student-table thead {
+    display: none;
+  }
 
-    .student-table tr {
-        display: block;
-        padding: 1rem;
-        margin-bottom: 1rem;
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        background: #ffffff;
-    }
+  .student-table tbody tr {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-elevated);
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
 
-    .student-table td {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: 0.65rem 0;
-        border-bottom: 1px solid #f1f5f9;
-        text-align: right;
-    }
+  .student-table tbody tr:hover {
+    border-color: var(--accent);
+    background: var(--surface-muted);
+    box-shadow: none;
+  }
 
-    .student-table td:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-    }
+  .student-table td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    min-width: 0;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
 
-    .student-table td::before {
-        content: attr(data-label);
-        color: #64748b;
-        font-size: 0.85rem;
-        font-weight: 600;
-        text-align: left;
-        flex-shrink: 0;
-    }
+  .student-table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: left;
+  }
 
-    .student-table td:first-child {
-        padding-top: 0;
-    }
+  .student-table td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
 
-    .student-table__name {
-        text-align: right;
-    }
+  .student-table__name {
+    text-align: right;
+  }
 
-    .student-table__actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: 0.5rem;
-    }
+  .student-table__actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
 
-    .student-table__actions button {
-        padding: 0.45rem 0.7rem;
-    }
+  .student-table__empty {
+    display: block;
+    border-bottom: none;
+    text-align: center;
+  }
 
-    .student-table__empty {
-        display: block;
-        border-bottom: none;
-        text-align: center;
-    }
-
-    .student-table__empty::before {
-        display: none;
-    }
+  .student-table__empty::before {
+    display: none;
+  }
 }

@@ -1,10 +1,9 @@
-
-.subscription-page {
+.school-app .subscription-page {
   padding: 1.5rem;
-  color: #1f2937;
+  color: var(--text-primary);
 }
 
-.subscription-header {
+.school-app .subscription-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -12,204 +11,271 @@
   margin-bottom: 1.5rem;
 }
 
-.subscription-header h1 {
+.school-app .subscription-header h1 {
   margin: 0 0 0.5rem;
+  color: var(--text-primary);
   font-size: 1.75rem;
-  color: #111827;
+  font-weight: 750;
+  letter-spacing: -0.035em;
 }
 
-.subscription-header p {
+.school-app .subscription-header p {
   margin: 0;
-  color: #64748b;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
-.subscription-eyebrow {
+.school-app .subscription-eyebrow {
   margin-bottom: 0.5rem !important;
-  color: #2563eb !important;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  color: var(--accent) !important;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.11em;
 }
 
-.subscription-status,
-.subscription-payment-status {
+.school-app .subscription-status,
+.school-app .subscription-payment-status {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.7rem;
+  justify-content: center;
+  padding: 0.38rem 0.75rem;
+  border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.76rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
-.status-active,
-.payment-success {
-  color: #166534;
-  background: #dcfce7;
+.school-app .status-active,
+.school-app .payment-success {
+  color: #15803d;
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.2);
 }
 
-.status-trial,
-.payment-pending {
-  color: #92400e;
-  background: #fef3c7;
+.school-app .status-trial,
+.school-app .payment-pending {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.13);
+  border-color: rgba(245, 158, 11, 0.22);
 }
 
-.status-expired,
-.payment-failed {
-  color: #991b1b;
-  background: #fee2e2;
+.school-app .status-expired,
+.school-app .payment-failed {
+  color: #dc2626;
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.2);
 }
 
-.subscription-overview {
+.school-app[data-theme="dark"] .status-active,
+.school-app[data-theme="dark"] .payment-success {
+  color: #86efac;
+}
+
+.school-app[data-theme="dark"] .status-trial,
+.school-app[data-theme="dark"] .payment-pending {
+  color: #fcd34d;
+}
+
+.school-app[data-theme="dark"] .status-expired,
+.school-app[data-theme="dark"] .payment-failed {
+  color: #fca5a5;
+}
+
+.school-app .subscription-overview {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
   margin-bottom: 1.5rem;
 }
 
-.subscription-card {
+.school-app .subscription-card {
   min-width: 0;
-  padding: 1.4rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  background: #ffffff;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.subscription-card h2 {
-  margin: 0 0 1rem;
-  color: #111827;
-  font-size: 1.05rem;
-}
-
-.subscription-plan-name {
-  margin: 0 0 0.4rem;
-  font-size: 1.35rem;
+.school-app .subscription-card h2 {
+  margin: 0 0 1.1rem;
+  color: var(--text-primary);
+  font-size: 1.02rem;
   font-weight: 700;
-  color: #111827;
 }
 
-.subscription-muted {
-  color: #64748b;
-  font-size: 0.9rem;
-  line-height: 1.5;
+.school-app .subscription-plan-card {
+  background:
+    linear-gradient(135deg, var(--surface), var(--surface-elevated));
 }
 
-.subscription-highlight {
-  display: inline-block;
-  margin: 1rem 0 0;
-  padding: 0.45rem 0.65rem;
-  border-radius: 6px;
-  background: #eff6ff;
-  color: #1d4ed8;
+.school-app .subscription-price-card {
+  background:
+    linear-gradient(145deg, var(--surface), var(--surface-elevated));
+}
+
+.school-app .subscription-plan-name {
+  margin: 0 0 0.4rem;
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.school-app .subscription-muted {
+  color: var(--text-secondary);
   font-size: 0.88rem;
-  font-weight: 600;
+  line-height: 1.6;
 }
 
-.subscription-details {
+.school-app .subscription-highlight {
+  display: inline-flex;
+  align-items: center;
+  margin: 1rem 0 0;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.school-app .subscription-details {
   display: grid;
   gap: 0;
   margin: 1.25rem 0 0;
 }
 
-.subscription-details > div {
+.school-app .subscription-details > div {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid #f1f5f9;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.subscription-details > div:last-child {
+.school-app .subscription-details > div:last-child {
   border-bottom: 0;
 }
 
-.subscription-details dt {
-  color: #64748b;
-  font-size: 0.87rem;
-}
-
-.subscription-details dd {
-  margin: 0;
-  text-align: right;
-  font-size: 0.88rem;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.subscription-price {
-  margin: 0.25rem 0;
-  color: #111827;
-  font-size: clamp(1.8rem, 3vw, 2.25rem);
-  font-weight: 750;
-  letter-spacing: -0.04em;
-}
-
-.subscription-price-card > .subscription-muted {
-  margin: 0;
-}
-
-.subscription-footnote {
-  margin: 1rem 0;
-  color: #64748b;
-  font-size: 0.82rem;
+.school-app .subscription-details dt {
+  color: var(--text-secondary);
+  font-size: 0.84rem;
   line-height: 1.5;
 }
 
-.subscription-primary-button,
-.subscription-secondary-button {
-  min-height: 42px;
-  padding: 0.7rem 1rem;
-  border: 0;
-  border-radius: 7px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease;
+.school-app .subscription-details dd {
+  margin: 0;
+  color: var(--text-primary);
+  text-align: right;
+  font-size: 0.86rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
 }
 
-.subscription-primary-button {
-  width: 100%;
-  margin-top: 0.5rem;
-  background: #2563eb;
-  color: #ffffff;
+.school-app .subscription-price {
+  margin: 0.3rem 0;
+  color: var(--text-primary);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
 }
 
-.subscription-primary-button:hover {
-  background: #1d4ed8;
+.school-app .subscription-price-card > .subscription-muted {
+  margin: 0;
 }
 
-.subscription-primary-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.65;
-}
-
-.subscription-secondary-button {
-  margin-top: 0.5rem;
-  background: #eff6ff;
-  color: #1d4ed8;
-}
-
-.subscription-secondary-button:hover {
-  background: #dbeafe;
-}
-
-.subscription-quote-error {
-  color: #64748b;
-  font-size: 0.9rem;
+.school-app .subscription-footnote {
+  margin: 1rem 0;
+  padding: 0.8rem 0.9rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
   line-height: 1.6;
 }
 
-.subscription-quote-error p:first-child {
-  color: #92400e;
+.school-app .subscription-primary-button,
+.school-app .subscription-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 0.7rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease, opacity 0.2s ease;
 }
 
-.subscription-history {
+.school-app .subscription-primary-button {
+  width: 100%;
+  margin-top: 0.5rem;
+  background: linear-gradient(110deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.2);
+}
+
+.school-app .subscription-primary-button:hover:not(:disabled) {
+  background: linear-gradient(110deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+}
+
+.school-app .subscription-primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.school-app .subscription-secondary-button {
+  margin-top: 0.5rem;
+  border-color: var(--border);
+  background: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+.school-app .subscription-secondary-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.school-app .subscription-secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.school-app .subscription-primary-button:focus-visible,
+.school-app .subscription-secondary-button:focus-visible,
+.school-app .subscription-alert button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.school-app .subscription-quote-error {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.school-app .subscription-quote-error p:first-child {
+  color: var(--warning);
+  font-weight: 650;
+}
+
+.school-app .subscription-history {
   margin-bottom: 1.5rem;
 }
 
-.subscription-section-heading {
+.school-app .subscription-section-heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -217,108 +283,179 @@
   margin-bottom: 1rem;
 }
 
-.subscription-section-heading h2 {
-  margin-bottom: 0.35rem;
+.school-app .subscription-section-heading h2 {
+  margin: 0 0 0.35rem;
 }
 
-.subscription-section-heading p {
+.school-app .subscription-section-heading p {
   margin: 0;
 }
 
-.subscription-table-wrapper {
+.school-app .subscription-table-wrapper {
   width: 100%;
   overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 11px;
 }
 
-.subscription-table {
+.school-app .subscription-table {
   width: 100%;
-  border-collapse: collapse;
+  min-width: 760px;
+  border-collapse: separate;
+  border-spacing: 0;
   text-align: left;
 }
 
-.subscription-table th,
-.subscription-table td {
-  padding: 0.9rem 0.75rem;
-  border-bottom: 1px solid #e5e7eb;
-  font-size: 0.86rem;
+.school-app .subscription-table th,
+.school-app .subscription-table td {
+  padding: 0.95rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 0.84rem;
   vertical-align: middle;
 }
 
-.subscription-table th {
-  background: #f8fafc;
-  color: #64748b;
-  font-size: 0.78rem;
-  font-weight: 700;
+.school-app .subscription-table th {
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.035em;
   white-space: nowrap;
 }
 
-.subscription-table tbody tr:last-child td {
+.school-app .subscription-table tbody tr {
+  background: var(--surface);
+  transition: background 0.15s ease;
+}
+
+.school-app .subscription-table tbody tr:hover {
+  background: var(--surface-elevated);
+}
+
+.school-app .subscription-table tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.subscription-reference {
+.school-app .subscription-reference {
   max-width: 220px;
   overflow-wrap: anywhere;
+  color: var(--text-secondary) !important;
   font-family: monospace;
-  font-size: 0.8rem !important;
+  font-size: 0.78rem !important;
 }
 
-.subscription-empty,
-.subscription-message {
+.school-app .subscription-empty,
+.school-app .subscription-message {
   padding: 1.25rem 0;
-  color: #64748b;
-  line-height: 1.6;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
 }
 
-.subscription-alert {
+.school-app .subscription-message {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.school-app .subscription-alert {
   margin-bottom: 1rem;
-  padding: 1rem;
-  border: 1px solid #fecaca;
-  border-radius: 8px;
-  background: #fef2f2;
-  color: #991b1b;
-  line-height: 1.6;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  border-radius: 11px;
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--danger);
+  font-size: 0.88rem;
+  line-height: 1.65;
 }
 
-.subscription-alert button {
-  margin-top: 0.5rem;
-  padding: 0.6rem 0.85rem;
+.school-app .subscription-alert p {
+  margin: 0;
+}
+
+.school-app .subscription-alert button {
+  min-height: 38px;
+  margin-top: 0.65rem;
+  padding: 0.55rem 0.85rem;
   border: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   background: #2563eb;
   color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 650;
   cursor: pointer;
 }
 
+.school-app .subscription-alert button:hover {
+  background: #1d4ed8;
+}
+
 @media (max-width: 900px) {
-  .subscription-overview {
+  .school-app .subscription-overview {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 600px) {
-  .subscription-page {
+  .school-app .subscription-page {
     padding: 1rem;
   }
 
-  .subscription-header {
+  .school-app .subscription-header {
     flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.85rem;
   }
 
-  .subscription-header h1 {
-    font-size: 1.45rem;
+  .school-app .subscription-header h1 {
+    font-size: 1.5rem;
   }
 
-  .subscription-card {
-    padding: 1rem;
+  .school-app .subscription-header > span {
+    align-self: center;
   }
 
-  .subscription-details > div {
+  .school-app .subscription-card {
+    padding: 1.1rem;
+    border-radius: 13px;
+  }
+
+  .school-app .subscription-details > div {
     gap: 0.75rem;
   }
 
-  .subscription-table th,
-  .subscription-table td {
-    padding: 0.75rem 0.6rem;
+  .school-app .subscription-details dt,
+  .school-app .subscription-details dd {
+    font-size: 0.8rem;
+  }
+
+  .school-app .subscription-price {
+    font-size: 2rem;
+  }
+
+  .school-app .subscription-section-heading {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .school-app .subscription-history > .subscription-section-heading {
+    text-align: center;
+  }
+
+  .school-app .subscription-table th,
+  .school-app .subscription-table td {
+    padding: 0.8rem 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .school-app .subscription-card,
+  .school-app .subscription-primary-button,
+  .school-app .subscription-secondary-button,
+  .school-app .subscription-table tbody tr {
+    transition: none;
   }
 }

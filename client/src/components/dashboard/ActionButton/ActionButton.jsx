@@ -1,13 +1,16 @@
-import React from 'react'
-import "./ActionButton.css"
-import { Link } from 'react-router-dom'
-const ActionButton = ({label, path, icon}) => {
-  return (
-        <Link to={path} className="action-button">
-            <span className="action-button__icon">{icon}</span>
-            <span className="action-button__label">{label}</span>
-        </Link>
-  )
-}
+import React from "react";
+import { Link } from "react-router-dom";
+import "./ActionButton.css";
 
-export default ActionButton
+const ActionButton = ({ label, path, icon: Icon }) => {
+  return (
+    <Link to={path} className="action-button">
+      <span className="action-button__icon">
+        {Icon && <Icon size={21} strokeWidth={2} aria-hidden="true" />}
+      </span>
+      <span className="action-button__label">{label}</span>
+    </Link>
+  );
+};
+
+export default ActionButton;

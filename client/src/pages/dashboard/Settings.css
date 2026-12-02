@@ -311,3 +311,185 @@ height: 100px;
 width: 100%;
 }
 }
+
+/* ==================================================
+   Theme-aware Settings
+================================================== */
+
+.settings-page {
+  color: var(--text-primary);
+}
+
+.settings-page > p,
+.school-profile > p,
+.document-authorization > p {
+  color: var(--text-secondary);
+}
+
+.school-profile,
+.document-authorization {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+.school-profile__form label,
+.school-profile__logo-preview p {
+  color: var(--text-primary);
+}
+
+.school-profile__form input {
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.school-profile__form input::placeholder {
+  color: var(--text-muted);
+}
+
+.school-profile__form input:focus {
+  border-color: var(--accent);
+}
+
+.school-profile__logo-preview img {
+  background: var(--surface-muted);
+  border-color: var(--border);
+}
+
+.document-authorization__official {
+  background: var(--surface-muted);
+  border-color: var(--border);
+}
+
+.document-authorization__official h3 {
+  color: var(--text-primary);
+}
+
+.document-authorization__official > p {
+  color: var(--text-secondary);
+}
+
+.document-authorization__preview {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.document-authorization__preview p {
+  color: var(--text-secondary);
+}
+
+.document-authorization__preview img {
+  background: var(--surface-muted);
+  border-color: var(--border);
+}
+
+/* Appearance */
+
+.settings-appearance {
+  max-width: 900px;
+  margin-bottom: 24px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.settings-appearance__heading h2 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+}
+
+.settings-appearance__heading p {
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.settings-appearance__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.settings-appearance__option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px;
+  text-align: left;
+  color: var(--text-primary);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.settings-appearance__option:hover {
+  border-color: var(--accent);
+}
+
+.settings-appearance__option.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.settings-appearance__icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.settings-appearance__option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-appearance__option-text strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.settings-appearance__option-text small {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.settings-appearance__indicator {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  border: 2px solid var(--text-muted);
+  border-radius: 50%;
+}
+
+.settings-appearance__option.active .settings-appearance__indicator {
+  border: 5px solid var(--accent);
+}
+
+.settings-appearance__option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .settings-appearance {
+    padding: 16px;
+  }
+
+  .settings-appearance__options {
+    grid-template-columns: 1fr;
+  }
+}

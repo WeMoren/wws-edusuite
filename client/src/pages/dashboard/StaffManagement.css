@@ -1,412 +1,666 @@
+/* =========================================
+   STAFF MANAGEMENT
+========================================= */
 
-.staff-management {
+.school-app .staff-management {
+    --staff-panel: #ffffff;
+    --staff-panel-soft: #f8fafc;
+    --staff-border: #e2e8f0;
+    --staff-divider: #edf1f6;
+    --staff-heading: #172033;
+    --staff-text: #334155;
+    --staff-muted: #64748b;
+    --staff-input: #ffffff;
+    --staff-input-border: #cbd5e1;
+    --staff-accent: #2563eb;
+    --staff-accent-hover: #1d4ed8;
+    --staff-accent-soft: #eff6ff;
+    --staff-success-bg: #f0fdf4;
+    --staff-success-text: #166534;
+    --staff-warning-bg: #fffbeb;
+    --staff-warning-text: #92400e;
+    --staff-danger-bg: #fef2f2;
+    --staff-danger-text: #b91c1c;
+
     width: 100%;
     min-width: 0;
     padding: 28px;
-    color: #0f172a;
+    color: var(--staff-text);
 }
 
-.staff-page-header,
-.staff-list-heading,
-.staff-panel-heading {
+.school-app[data-theme="dark"] .staff-management {
+    --staff-panel: #14213a;
+    --staff-panel-soft: #1b2945;
+    --staff-border: #34445d;
+    --staff-divider: #2b3b55;
+    --staff-heading: #eff6ff;
+    --staff-text: #dbe5f3;
+    --staff-muted: #a8b3c7;
+    --staff-input: #101b31;
+    --staff-input-border: #3a4b65;
+    --staff-accent: #60a5fa;
+    --staff-accent-hover: #93c5fd;
+    --staff-accent-soft: rgba(96, 165, 250, 0.13);
+    --staff-success-bg: rgba(22, 163, 74, 0.14);
+    --staff-success-text: #86efac;
+    --staff-warning-bg: rgba(217, 119, 6, 0.15);
+    --staff-warning-text: #fcd34d;
+    --staff-danger-bg: rgba(220, 38, 38, 0.15);
+    --staff-danger-text: #fca5a5;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.school-app .staff-page-header,
+.school-app .staff-list-heading,
+.school-app .staff-panel-heading {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 20px;
 }
 
-.staff-page-header {
-    margin-bottom: 26px;
+.school-app .staff-page-header {
+    margin-bottom: 27px;
 }
 
-.staff-eyebrow {
+.school-app .staff-eyebrow {
     margin: 0 0 8px;
-    color: #2563eb;
-    font-size: 11px;
+    color: var(--staff-accent);
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.3px;
 }
 
-.staff-page-header h1 {
+.school-app .staff-page-header h1 {
     margin: 0;
+    color: var(--staff-heading);
     font-size: clamp(24px, 3vw, 30px);
     font-weight: 750;
-    letter-spacing: -0.7px;
+    letter-spacing: -0.8px;
+    line-height: 1.25;
 }
 
-.staff-page-description,
-.staff-panel-heading p,
-.staff-list-heading p {
+.school-app .staff-page-description,
+.school-app .staff-panel-heading p,
+.school-app .staff-list-heading p {
     margin: 8px 0 0;
-    color: #64748b;
+    color: var(--staff-muted);
     font-size: 13px;
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
-.staff-primary-button,
-.staff-secondary-button,
-.staff-danger-button,
-.staff-danger-confirm-button,
-.staff-refresh-button {
+/* =========================================
+   BUTTONS
+========================================= */
+
+.school-app .staff-primary-button,
+.school-app .staff-secondary-button,
+.school-app .staff-danger-button,
+.school-app .staff-danger-confirm-button,
+.school-app .staff-refresh-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 40px;
-    padding: 10px 15px;
+    min-height: 41px;
+    padding: 10px 16px;
     border: 1px solid transparent;
-    border-radius: 8px;
-    font: inherit;
+    border-radius: 9px;
+    font-family: inherit;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.2s, border-color 0.2s;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
 }
 
-.staff-primary-button {
-    background: #2563eb;
-    color: #fff;
+.school-app .staff-primary-button {
+    border-color: var(--staff-accent);
+    background: var(--staff-accent);
+    color: #ffffff;
+    box-shadow: 0 3px 9px rgba(37, 99, 235, 0.16);
 }
 
-.staff-primary-button:hover {
-    background: #1d4ed8;
+.school-app .staff-primary-button:hover:not(:disabled) {
+    border-color: var(--staff-accent-hover);
+    background: var(--staff-accent-hover);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.2);
+    transform: translateY(-1px);
 }
 
-.staff-secondary-button,
-.staff-refresh-button {
-    border-color: #dbe3ee;
-    background: #fff;
-    color: #334155;
+.school-app .staff-secondary-button,
+.school-app .staff-refresh-button {
+    border-color: var(--staff-border);
+    background: var(--staff-panel-soft);
+    color: var(--staff-text);
 }
 
-.staff-secondary-button:hover,
-.staff-refresh-button:hover {
-    background: #f8fafc;
+.school-app .staff-secondary-button:hover:not(:disabled),
+.school-app .staff-refresh-button:hover:not(:disabled) {
+    border-color: var(--staff-muted);
+    background: var(--staff-border);
 }
 
-.staff-danger-button {
+.school-app .staff-danger-button {
     min-height: 32px;
     padding: 6px 9px;
+    border-color: transparent;
     background: transparent;
-    color: #b91c1c;
+    color: var(--staff-danger-text);
 }
 
-.staff-danger-button:hover {
-    background: #fef2f2;
+.school-app .staff-danger-button:hover:not(:disabled) {
+    border-color: rgba(220, 38, 38, 0.18);
+    background: var(--staff-danger-bg);
 }
 
-.staff-danger-confirm-button {
+.school-app .staff-danger-confirm-button {
+    border-color: #dc2626;
     background: #dc2626;
-    color: #fff;
+    color: #ffffff;
 }
 
-.staff-danger-confirm-button:hover {
+.school-app .staff-danger-confirm-button:hover:not(:disabled) {
+    border-color: #b91c1c;
     background: #b91c1c;
 }
 
-.staff-primary-button:disabled,
-.staff-secondary-button:disabled,
-.staff-danger-button:disabled,
-.staff-danger-confirm-button:disabled,
-.staff-refresh-button:disabled,
-.staff-link-button:disabled {
+.school-app .staff-primary-button:disabled,
+.school-app .staff-secondary-button:disabled,
+.school-app .staff-danger-button:disabled,
+.school-app .staff-danger-confirm-button:disabled,
+.school-app .staff-refresh-button:disabled,
+.school-app .staff-link-button:disabled {
     cursor: not-allowed;
     opacity: 0.55;
+    transform: none;
+    box-shadow: none;
 }
 
-.staff-notice {
+.school-app .staff-management button:focus-visible {
+    outline: 3px solid var(--staff-accent-soft);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
+.school-app .staff-notice {
     display: flex;
-    justify-content: space-between;
     align-items: flex-start;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 14px;
     margin-bottom: 18px;
     padding: 13px 15px;
     border: 1px solid;
-    border-radius: 9px;
-    font-size: 13px;
-    line-height: 1.6;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.65;
 }
 
-.staff-notice button {
+.school-app .staff-notice button {
+    flex-shrink: 0;
+    padding: 0 3px;
     border: 0;
     background: transparent;
-    font-size: 20px;
+    color: inherit;
+    font-size: 21px;
+    line-height: 1;
     cursor: pointer;
+    opacity: 0.8;
 }
 
-.staff-notice-error {
+.school-app .staff-notice button:hover {
+    opacity: 1;
+}
+
+.school-app .staff-notice-error {
     border-color: #fecaca;
-    background: #fef2f2;
-    color: #991b1b;
+    background: var(--staff-danger-bg);
+    color: var(--staff-danger-text);
 }
 
-.staff-notice-success {
+.school-app .staff-notice-success {
     border-color: #bbf7d0;
-    background: #f0fdf4;
-    color: #166534;
+    background: var(--staff-success-bg);
+    color: var(--staff-success-text);
 }
 
-.staff-summary-grid {
+.school-app[data-theme="dark"] .staff-notice-error {
+    border-color: rgba(248, 113, 113, 0.28);
+}
+
+.school-app[data-theme="dark"] .staff-notice-success {
+    border-color: rgba(74, 222, 128, 0.25);
+}
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.school-app .staff-summary-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
-    margin-bottom: 22px;
+    gap: 16px;
+    margin-bottom: 23px;
 }
 
-.staff-summary-card {
+.school-app .staff-summary-card {
+    position: relative;
+    overflow: hidden;
     padding: 20px;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 2px 8px rgb(15 23 42 / 3%);
+    border: 1px solid var(--staff-border);
+    border-radius: 13px;
+    background: var(--staff-panel);
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-.staff-summary-card span {
+.school-app .staff-summary-card::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--staff-accent);
+    content: "";
+    opacity: 0.75;
+}
+
+.school-app .staff-summary-card:nth-child(2)::before {
+    background: #16a34a;
+}
+
+.school-app .staff-summary-card:nth-child(3)::before {
+    background: #d97706;
+}
+
+.school-app .staff-summary-card:nth-child(4)::before {
+    background: #0d9488;
+}
+
+.school-app .staff-summary-card:hover {
+    border-color: var(--staff-muted);
+    box-shadow: 0 7px 18px rgba(15, 23, 42, 0.06);
+    transform: translateY(-2px);
+}
+
+.school-app .staff-summary-card span {
     display: block;
-    margin-bottom: 12px;
-    color: #64748b;
+    margin-bottom: 13px;
+    color: var(--staff-muted);
     font-size: 12px;
+    font-weight: 550;
 }
 
-.staff-summary-card strong {
-    font-size: 27px;
+.school-app .staff-summary-card strong {
+    display: block;
+    color: var(--staff-heading);
+    font-size: 28px;
     font-weight: 750;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
 }
 
-.staff-panel {
-    margin-bottom: 22px;
-    padding: 22px;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 2px 8px rgb(15 23 42 / 3%);
+/* =========================================
+   PANELS
+========================================= */
+
+.school-app .staff-panel {
+    margin-bottom: 23px;
+    padding: 23px;
+    border: 1px solid var(--staff-border);
+    border-radius: 14px;
+    background: var(--staff-panel);
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
 }
 
-.staff-panel-heading {
-    margin-bottom: 22px;
+.school-app .staff-panel-heading {
+    margin-bottom: 23px;
 }
 
-.staff-panel h2 {
+.school-app .staff-panel h2 {
     margin: 0;
+    color: var(--staff-heading);
     font-size: 16px;
     font-weight: 750;
+    letter-spacing: -0.2px;
 }
 
-.staff-form-grid {
+/* =========================================
+   STAFF FORM
+========================================= */
+
+.school-app .staff-form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 19px;
+    gap: 20px;
 }
 
-.staff-field {
+.school-app .staff-field {
     display: flex;
+    min-width: 0;
     flex-direction: column;
-    gap: 8px;
-    color: #334155;
+    gap: 9px;
+    color: var(--staff-text);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 650;
 }
 
-.staff-field input,
-.staff-field select,
-.staff-search {
+.school-app .staff-field input,
+.school-app .staff-field select,
+.school-app .staff-search {
     width: 100%;
     min-width: 0;
-    min-height: 43px;
-    padding: 10px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    min-height: 45px;
+    box-sizing: border-box;
+    padding: 10px 13px;
+    border: 1px solid var(--staff-input-border);
+    border-radius: 9px;
     outline: none;
-    background: #fff;
-    color: #0f172a;
-    font: inherit;
+    background: var(--staff-input);
+    color: var(--staff-heading);
+    font-family: inherit;
     font-size: 13px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
 }
 
-.staff-field input:focus,
-.staff-field select:focus,
-.staff-search:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgb(37 99 235 / 10%);
+.school-app .staff-field input::placeholder,
+.school-app .staff-search::placeholder {
+    color: var(--staff-muted);
+    opacity: 0.8;
 }
 
-.staff-field input::placeholder,
-.staff-search::placeholder {
-    color: #94a3b8;
+.school-app .staff-field input:hover:not(:disabled),
+.school-app .staff-field select:hover:not(:disabled),
+.school-app .staff-search:hover:not(:disabled) {
+    border-color: var(--staff-muted);
 }
 
-.staff-field small {
-    color: #64748b;
+.school-app .staff-field input:focus,
+.school-app .staff-field select:focus,
+.school-app .staff-search:focus {
+    border-color: var(--staff-accent);
+    box-shadow: 0 0 0 3px var(--staff-accent-soft);
+}
+
+.school-app .staff-field input:disabled,
+.school-app .staff-field select:disabled {
+    background: var(--staff-panel-soft);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.school-app .staff-field select option {
+    background: var(--staff-input);
+    color: var(--staff-heading);
+}
+
+.school-app[data-theme="dark"] .staff-field input,
+.school-app[data-theme="dark"] .staff-field select {
+    color-scheme: dark;
+}
+
+.school-app .staff-field small {
+    color: var(--staff-muted);
     font-size: 11px;
     font-weight: 400;
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
-.staff-field-full {
+.school-app .staff-field-full {
     grid-column: 1 / -1;
 }
 
-.staff-form-actions {
+.school-app .staff-form-actions {
     display: flex;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 23px;
+    gap: 11px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--staff-divider);
 }
 
-.staff-list-heading {
+/* =========================================
+   STAFF LIST HEADER AND SEARCH
+========================================= */
+
+.school-app .staff-list-heading {
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 21px;
 }
 
-.staff-search {
-    max-width: 260px;
+.school-app .staff-search {
+    max-width: 280px;
+    min-height: 42px;
 }
 
-.staff-table-wrapper {
+/* =========================================
+   STAFF TABLE
+========================================= */
+
+.school-app .staff-table-wrapper {
     width: 100%;
     overflow-x: auto;
+    border: 1px solid var(--staff-divider);
+    border-radius: 10px;
+    scrollbar-color: var(--staff-border) transparent;
+    scrollbar-width: thin;
 }
 
-.staff-table {
+.school-app .staff-table {
     width: 100%;
-    border-collapse: collapse;
+    min-width: 950px;
+    border-collapse: separate;
+    border-spacing: 0;
     text-align: left;
     font-size: 12px;
 }
 
-.staff-table th {
-    padding: 13px 14px;
-    border-bottom: 1px solid #e2e8f0;
-    background: #f8fafc;
-    color: #64748b;
+.school-app .staff-table th {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--staff-border);
+    background: var(--staff-panel-soft);
+    color: var(--staff-muted);
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.55px;
     text-transform: uppercase;
     white-space: nowrap;
 }
 
-.staff-table td {
-    padding: 16px 14px;
-    border-bottom: 1px solid #edf1f6;
-    color: #334155;
+.school-app .staff-table td {
+    padding: 16px 15px;
+    border-bottom: 1px solid var(--staff-divider);
+    color: var(--staff-text);
     vertical-align: middle;
+    line-height: 1.55;
 }
 
-.staff-table tbody tr:last-child td {
+.school-app .staff-table tbody tr:last-child td {
     border-bottom: 0;
 }
 
-.staff-table tbody tr:hover {
-    background: #fbfdff;
+.school-app .staff-table tbody tr {
+    transition: background-color 0.15s ease;
 }
 
-.staff-member-name {
-    color: #0f172a;
-    font-weight: 700;
+.school-app .staff-table tbody tr:hover {
+    background: var(--staff-panel-soft);
+}
+
+.school-app .staff-member-name {
+    color: var(--staff-heading);
+    font-size: 12px;
+    font-weight: 750;
     white-space: nowrap;
 }
 
-.staff-secondary-text {
+.school-app .staff-secondary-text {
     display: block;
     margin-top: 5px;
-    color: #64748b;
+    color: var(--staff-muted);
     font-size: 11px;
     font-weight: 400;
     line-height: 1.5;
 }
 
-.staff-subject {
-    color: #2563eb;
+.school-app .staff-subject {
+    color: var(--staff-accent);
+    font-weight: 550;
 }
 
-.staff-status {
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.school-app .staff-status {
     display: inline-flex;
     align-items: center;
-    padding: 5px 8px;
+    justify-content: center;
+    padding: 5px 9px;
+    border: 1px solid transparent;
     border-radius: 999px;
     font-size: 10px;
     font-weight: 750;
+    line-height: 1.3;
     white-space: nowrap;
 }
 
-.staff-status-active,
-.staff-invitation-accepted {
+.school-app .staff-status-active,
+.school-app .staff-invitation-accepted {
+    border-color: rgba(22, 163, 74, 0.12);
     background: #dcfce7;
     color: #166534;
 }
 
-.staff-status-inactive,
-.staff-invitation-invalidated {
-    background: #f1f5f9;
-    color: #475569;
+.school-app .staff-status-inactive,
+.school-app .staff-invitation-invalidated {
+    border-color: var(--staff-border);
+    background: var(--staff-panel-soft);
+    color: var(--staff-muted);
 }
 
-.staff-invitation-pending {
+.school-app .staff-invitation-pending {
+    border-color: rgba(37, 99, 235, 0.12);
     background: #dbeafe;
     color: #1d4ed8;
 }
 
-.staff-invitation-expired {
+.school-app .staff-invitation-expired {
+    border-color: rgba(217, 119, 6, 0.15);
     background: #fef3c7;
     color: #92400e;
 }
 
-.staff-invitation-not_invited {
-    background: #f1f5f9;
-    color: #64748b;
+.school-app .staff-invitation-not_invited {
+    border-color: var(--staff-border);
+    background: var(--staff-panel-soft);
+    color: var(--staff-muted);
 }
 
-.staff-row-actions {
+.school-app[data-theme="dark"] .staff-status-active,
+.school-app[data-theme="dark"] .staff-invitation-accepted {
+    border-color: rgba(74, 222, 128, 0.2);
+    background: rgba(22, 163, 74, 0.17);
+    color: #86efac;
+}
+
+.school-app[data-theme="dark"] .staff-invitation-pending {
+    border-color: rgba(96, 165, 250, 0.22);
+    background: rgba(37, 99, 235, 0.18);
+    color: #93c5fd;
+}
+
+.school-app[data-theme="dark"] .staff-invitation-expired {
+    border-color: rgba(251, 191, 36, 0.2);
+    background: rgba(217, 119, 6, 0.16);
+    color: #fcd34d;
+}
+
+/* =========================================
+   ROW ACTIONS
+========================================= */
+
+.school-app .staff-row-actions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
-    min-width: 130px;
+    gap: 9px;
+    min-width: 140px;
 }
 
-.staff-link-button {
+.school-app .staff-link-button {
     padding: 6px 4px;
     border: 0;
+    border-radius: 5px;
     background: transparent;
-    color: #2563eb;
-    font: inherit;
+    color: var(--staff-accent);
+    font-family: inherit;
     font-size: 11px;
     font-weight: 750;
     cursor: pointer;
 }
 
-.staff-link-button:hover {
+.school-app .staff-link-button:hover:not(:disabled) {
+    color: var(--staff-accent-hover);
     text-decoration: underline;
 }
 
-.staff-empty-state {
-    padding: 45px 15px;
-    color: #64748b;
+/* =========================================
+   EMPTY STATE AND TABLE FOOTER
+========================================= */
+
+.school-app .staff-empty-state {
+    padding: 48px 18px;
+    border: 1px dashed var(--staff-border);
+    border-radius: 10px;
+    background: var(--staff-panel-soft);
+    color: var(--staff-muted);
     text-align: center;
     font-size: 13px;
-    line-height: 1.7;
+    line-height: 1.75;
 }
 
-.staff-panel-footer {
+.school-app .staff-panel-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid #edf1f6;
-    color: #64748b;
+    margin-top: 19px;
+    padding-top: 17px;
+    border-top: 1px solid var(--staff-divider);
+    color: var(--staff-muted);
     font-size: 11px;
 }
 
-.staff-refresh-button {
-    min-height: 32px;
-    padding: 7px 11px;
+.school-app .staff-refresh-button {
+    min-height: 34px;
+    padding: 7px 12px;
+    font-size: 11px;
 }
 
-.staff-modal-backdrop {
+/* =========================================
+   DEACTIVATION CONFIRMATION MODAL
+========================================= */
+
+.school-app .staff-modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 1000;
@@ -414,87 +668,213 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgb(15 23 42 / 55%);
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
 }
 
-.staff-confirm-modal {
+.school-app .staff-confirm-modal {
     width: 100%;
-    max-width: 430px;
-    padding: 25px;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 20px 60px rgb(15 23 42 / 20%);
+    max-width: 440px;
+    box-sizing: border-box;
+    padding: 27px;
+    border: 1px solid var(--staff-border);
+    border-radius: 16px;
+    background: var(--staff-panel);
+    color: var(--staff-text);
+    box-shadow: 0 24px 65px rgba(15, 23, 42, 0.23);
+    animation: staff-modal-enter 0.2s ease-out;
 }
 
-.staff-confirm-modal h2 {
-    margin: 0 0 12px;
+.school-app .staff-confirm-modal h2 {
+    margin: 0 0 13px;
+    color: var(--staff-heading);
     font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+    line-height: 1.4;
 }
 
-.staff-confirm-modal p {
-    color: #64748b;
+.school-app .staff-confirm-modal p {
+    margin: 0;
+    color: var(--staff-muted);
     font-size: 13px;
     line-height: 1.8;
 }
 
+.school-app .staff-confirm-modal p strong {
+    color: var(--staff-heading);
+    font-weight: 750;
+}
+
+.school-app .staff-confirm-modal .staff-form-actions {
+    margin-top: 22px;
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes staff-modal-enter {
+    from {
+        opacity: 0;
+        transform: translateY(9px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
 @media (max-width: 1100px) {
-    .staff-summary-grid {
+    .school-app .staff-summary-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .staff-table {
+    .school-app .staff-table {
         min-width: 950px;
     }
 }
 
+@media (max-width: 760px) {
+    .school-app .staff-management {
+        padding: 22px 17px;
+    }
+
+    .school-app .staff-panel {
+        padding: 19px;
+    }
+
+    .school-app .staff-page-header {
+        align-items: stretch;
+    }
+
+    .school-app .staff-page-header > .staff-primary-button {
+        flex-shrink: 0;
+    }
+}
+
 @media (max-width: 640px) {
-    .staff-management {
-        padding: 18px 12px;
+    .school-app .staff-management {
+        padding: 19px 12px;
     }
 
-    .staff-page-header {
+    .school-app .staff-page-header {
+        align-items: center;
         flex-direction: column;
+        gap: 17px;
+        text-align: center;
     }
 
-    .staff-page-header > button {
+    .school-app .staff-page-header > div {
         width: 100%;
     }
 
-    .staff-summary-grid {
-        gap: 10px;
+    .school-app .staff-page-header > .staff-primary-button {
+        width: 100%;
     }
 
-    .staff-summary-card {
-        padding: 15px;
+    .school-app .staff-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
     }
 
-    .staff-summary-card strong {
-        font-size: 23px;
+    .school-app .staff-summary-card {
+        padding: 16px 14px;
+        text-align: center;
     }
 
-    .staff-panel {
-        padding: 15px;
+    .school-app .staff-summary-card span {
+        margin-bottom: 10px;
+        font-size: 11px;
+        line-height: 1.5;
     }
 
-    .staff-form-grid {
+    .school-app .staff-summary-card strong {
+        font-size: 25px;
+    }
+
+    .school-app .staff-panel {
+        padding: 17px 14px;
+        border-radius: 12px;
+    }
+
+    .school-app .staff-panel-heading {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .school-app .staff-form-grid {
         grid-template-columns: 1fr;
+        gap: 17px;
     }
 
-    .staff-field-full {
+    .school-app .staff-field-full {
         grid-column: auto;
     }
 
-    .staff-list-heading {
+    .school-app .staff-list-heading {
         align-items: stretch;
         flex-direction: column;
+        gap: 14px;
     }
 
-    .staff-search {
+    .school-app .staff-list-heading > div {
+        text-align: center;
+    }
+
+    .school-app .staff-search {
         max-width: none;
     }
 
-    .staff-form-actions > button {
-        flex: 1;
+    .school-app .staff-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .school-app .staff-form-actions > button {
+        width: 100%;
+    }
+
+    .school-app .staff-panel-footer {
+        align-items: center;
+    }
+
+    .school-app .staff-confirm-modal {
+        padding: 22px 19px;
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .school-app .staff-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .school-app .staff-summary-card {
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .school-app .staff-summary-card,
+    .school-app .staff-primary-button,
+    .school-app .staff-secondary-button,
+    .school-app .staff-danger-button,
+    .school-app .staff-danger-confirm-button,
+    .school-app .staff-refresh-button,
+    .school-app .staff-field input,
+    .school-app .staff-field select,
+    .school-app .staff-search,
+    .school-app .staff-table tbody tr {
+        transition: none;
+    }
+
+    .school-app .staff-confirm-modal {
+        animation: none;
     }
 }

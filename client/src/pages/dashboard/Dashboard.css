@@ -826,3 +826,204 @@
     gap: 7px;
   }
 }
+
+/* =========================================
+   WWS-EduSuite — Dashboard Dark Theme
+   Scoped to the school dashboard only
+========================================= */
+
+.school-app[data-theme="dark"] .dashboard {
+  --dashboard-primary: #60A5FA;
+  --dashboard-text: #E8EEF8;
+  --dashboard-muted: #A8B3C7;
+  --dashboard-border: #34445D;
+  --dashboard-surface: #14213A;
+}
+
+/* Page heading and session selector */
+
+.school-app[data-theme="dark"] .dashboard__heading h1 {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .dashboard__session-filter label {
+  color: var(--text-secondary);
+}
+
+.school-app[data-theme="dark"] .dashboard__session-filter select,
+.school-app[data-theme="dark"] .dashboard__academic-performance-filters select {
+  border-color: var(--border);
+  background-color: var(--surface-muted);
+  color: var(--text-primary);
+  color-scheme: dark;
+}
+
+.school-app[data-theme="dark"] .dashboard__session-filter select:disabled,
+.school-app[data-theme="dark"] .dashboard__academic-performance-filters select:disabled {
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+/* Dashboard panels and empty states */
+
+.school-app[data-theme="dark"] .dashboard__panel {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+.school-app[data-theme="dark"] .dashboard__section-header button {
+  border-color: var(--accent);
+  background: #2563EB;
+  color: #ffffff;
+}
+
+.school-app[data-theme="dark"] .dashboard__section-header button:hover {
+  background: #1D4ED8;
+}
+
+.school-app[data-theme="dark"] .dashboard__empty-state {
+  border-color: var(--border);
+  background: var(--surface-muted);
+}
+
+.school-app[data-theme="dark"] .dashboard__empty-state p {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .dashboard__empty-state span {
+  color: var(--text-muted);
+}
+
+/* Academic Performance panel */
+
+.school-app[data-theme="dark"] .dashboard__academic-performance {
+  border-color: var(--border);
+  background: linear-gradient(135deg, #14213A 0%, #192943 100%);
+  box-shadow: var(--shadow);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-link {
+  border-color: #344F75;
+  background: rgba(37, 99, 235, 0.16);
+  color: #93C5FD;
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-link:hover {
+  border-color: #60A5FA;
+  background: rgba(37, 99, 235, 0.25);
+  color: #BFDBFE;
+}
+
+/* Academic filters */
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-filters {
+  border-color: var(--border);
+  background: var(--surface-muted);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-filters label span {
+  color: var(--text-secondary);
+}
+
+/* Academic metric cards */
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-metric {
+  border-color: var(--border);
+  background: var(--surface-elevated);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-metric:hover {
+  border-color: var(--accent);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-metric > span {
+  color: var(--text-secondary);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-metric > strong {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-metric > small {
+  color: var(--text-muted);
+}
+
+/* Performance breakdown */
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-breakdown {
+  border-color: var(--border);
+  background: var(--surface-elevated);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-section-heading h3 {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-section-heading p {
+  color: var(--text-muted);
+}
+
+/* Grade distribution */
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-grade > strong {
+  border-color: #344F75;
+  background: rgba(37, 99, 235, 0.16);
+  color: #93C5FD;
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-grade-track {
+  background: #34445D;
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-grade > span {
+  color: var(--text-secondary);
+}
+
+/* Class performance */
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-class {
+  border-bottom-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-class > div:first-child strong {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-class > div:first-child span,
+.school-app[data-theme="dark"] .dashboard__academic-performance-class-result span {
+  color: var(--text-muted);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-class-result strong {
+  color: #93C5FD;
+}
+
+/* Coverage and loading states */
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-coverage {
+  border-color: var(--border);
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-state {
+  border-color: var(--border);
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-state strong {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-state--error {
+  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(127, 29, 29, 0.16);
+  color: #FCA5A5;
+}
+
+.school-app[data-theme="dark"] .dashboard__academic-performance-empty {
+  color: var(--text-muted);
+}

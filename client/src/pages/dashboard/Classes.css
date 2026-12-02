@@ -125,3 +125,67 @@
     }
 
 }
+
+/* =========================================================
+   Classes — WWS-EduSuite dark theme
+   ========================================================= */
+
+.school-app[data-theme="dark"] .classes-page {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .classes-page__header h1 {
+  color: var(--text-primary);
+}
+
+/* Filters */
+.school-app[data-theme="dark"] .classes-page__filters input,
+.school-app[data-theme="dark"] .classes-page__filters select {
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .classes-page__filters input::placeholder {
+  color: var(--text-muted);
+}
+
+.school-app[data-theme="dark"] .classes-page__filters input:focus,
+.school-app[data-theme="dark"] .classes-page__filters select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.16);
+}
+
+/* Pagination */
+.school-app[data-theme="dark"] .classes-page__pagination {
+  color: var(--text-secondary);
+}
+
+.school-app[data-theme="dark"] .classes-page__pagination button:disabled {
+  background: #34445D;
+  color: #A8B3C7;
+}
+
+/* Row actions */
+.school-app[data-theme="dark"] .class-table__edit {
+  background: rgba(14, 165, 233, 0.16);
+  color: #7DD3FC;
+}
+
+.school-app[data-theme="dark"] .class-table__delete {
+  background: rgba(239, 68, 68, 0.16);
+  color: #FCA5A5;
+}
+
+.school-app[data-theme="dark"] .class-table__edit:hover,
+.school-app[data-theme="dark"] .class-table__delete:hover {
+  opacity: 1;
+  filter: brightness(1.15);
+}
+
+.school-app[data-theme="dark"] .classes-page button:focus-visible,
+.school-app[data-theme="dark"] .classes-page input:focus-visible,
+.school-app[data-theme="dark"] .classes-page select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

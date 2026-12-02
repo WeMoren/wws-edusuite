@@ -674,3 +674,433 @@
     gap: 1rem;
   }
 }
+/* =========================================================
+   Accountant — WWS-EduSuite dark theme
+   ========================================================= */
+
+.school-app[data-theme="dark"] .accountant-page {
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.school-app[data-theme="dark"] .accountant-page__header h1,
+.school-app[data-theme="dark"] .accountant-page__section-header h2 {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .accountant-page__header p,
+.school-app[data-theme="dark"] .accountant-page__section-header p {
+  color: var(--text-secondary);
+}
+
+/* Main financial sections */
+.school-app[data-theme="dark"] .accountant-page__level-breakdown,
+.school-app[data-theme="dark"] .accountant-page__actions,
+.school-app[data-theme="dark"] .accountant-page__transactions,
+.school-app[data-theme="dark"] .accountant-page__expenses,
+.school-app[data-theme="dark"] .accountant-page__students {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.school-app[data-theme="dark"] .accountant-page__level-breakdown {
+  background: linear-gradient(145deg, #192D4B, #14213A);
+}
+
+.school-app[data-theme="dark"] .accountant-page__actions {
+  background: linear-gradient(145deg, #202A49, #14213A);
+}
+
+.school-app[data-theme="dark"] .accountant-page__transactions {
+  background: linear-gradient(145deg, #193B38, #14213A);
+}
+
+.school-app[data-theme="dark"] .accountant-page__expenses {
+  background: linear-gradient(145deg, #302B50, #14213A);
+}
+
+.school-app[data-theme="dark"] .accountant-page__students {
+  background: linear-gradient(145deg, #1B3557, #14213A);
+}
+
+/* Tables */
+.school-app[data-theme="dark"] .accountant-page__table th,
+.school-app[data-theme="dark"] .accountant-page__table td,
+.school-app[data-theme="dark"] .student-account-table th,
+.school-app[data-theme="dark"] .student-account-table td,
+.school-app[data-theme="dark"] .accountant-page__transactions table th,
+.school-app[data-theme="dark"] .accountant-page__transactions table td,
+.school-app[data-theme="dark"] .accountant-page__expenses table th,
+.school-app[data-theme="dark"] .accountant-page__expenses table td,
+.school-app[data-theme="dark"] .accountant-page__students table th,
+.school-app[data-theme="dark"] .accountant-page__students table td {
+  border-bottom-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .accountant-page__table th,
+.school-app[data-theme="dark"] .student-account-table th,
+.school-app[data-theme="dark"] .accountant-page__transactions table th,
+.school-app[data-theme="dark"] .accountant-page__expenses table th,
+.school-app[data-theme="dark"] .accountant-page__students table th {
+  background: #1B2945;
+  color: #93C5FD;
+}
+
+.school-app[data-theme="dark"] .accountant-page__table td,
+.school-app[data-theme="dark"] .student-account-table td,
+.school-app[data-theme="dark"] .accountant-page__transactions table td,
+.school-app[data-theme="dark"] .accountant-page__expenses table td,
+.school-app[data-theme="dark"] .accountant-page__students table td {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .accountant-page__table tbody tr:hover,
+.school-app[data-theme="dark"] .student-account-table tbody tr:hover,
+.school-app[data-theme="dark"] .accountant-page__transactions table tbody tr:hover,
+.school-app[data-theme="dark"] .accountant-page__expenses table tbody tr:hover,
+.school-app[data-theme="dark"] .accountant-page__students table tbody tr:hover {
+  background: #1B2945;
+}
+
+.school-app[data-theme="dark"] .accountant-page__empty {
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+
+/* Account generation */
+.school-app[data-theme="dark"] .accountant-page__account-generation {
+  background: #172D43;
+  border-color: #31516B;
+}
+
+.school-app[data-theme="dark"] .accountant-page__account-generation label {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .accountant-page__account-generation select {
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .accountant-page__account-generation-actions button:last-child {
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .accountant-page__account-generation p[role="alert"] {
+  color: #FCA5A5;
+}
+
+.school-app[data-theme="dark"] .accountant-page__account-generation p[role="status"] {
+  color: #86EFAC;
+}
+
+/* Search and filter controls */
+.school-app[data-theme="dark"] .accountant-page input,
+.school-app[data-theme="dark"] .accountant-page select,
+.school-app[data-theme="dark"] .student-account-search input,
+.school-app[data-theme="dark"] .student-account-search select,
+.school-app[data-theme="dark"] .student-account-pagination__controls select {
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .accountant-page input::placeholder,
+.school-app[data-theme="dark"] .student-account-search input::placeholder {
+  color: var(--text-muted);
+}
+
+.school-app[data-theme="dark"] .accountant-page input:focus,
+.school-app[data-theme="dark"] .accountant-page select:focus,
+.school-app[data-theme="dark"] .student-account-search input:focus,
+.school-app[data-theme="dark"] .student-account-search select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.16);
+}
+
+.school-app[data-theme="dark"] .student-account-pagination {
+  border-top-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .student-account-pagination__summary,
+.school-app[data-theme="dark"] .student-account-pagination__controls label,
+.school-app[data-theme="dark"] .student-account-pagination__controls span {
+  color: var(--text-secondary);
+}
+
+/* Category management */
+.school-app[data-theme="dark"] .accountant-page__manage-categories {
+  background: var(--surface-muted);
+  color: #93C5FD;
+  border-color: var(--accent);
+}
+
+.school-app[data-theme="dark"] .accountant-page__manage-categories:hover {
+  background: var(--accent-soft);
+}
+
+/* Payment statuses retain their financial meaning. */
+.school-app[data-theme="dark"] .payment-status--paid {
+  background: rgba(34, 197, 94, 0.16);
+  color: #86EFAC;
+}
+
+.school-app[data-theme="dark"] .payment-status--partially_paid {
+  background: rgba(245, 158, 11, 0.16);
+  color: #FCD34D;
+}
+
+.school-app[data-theme="dark"] .payment-status--unpaid {
+  background: rgba(239, 68, 68, 0.16);
+  color: #FCA5A5;
+}
+
+.school-app[data-theme="dark"] .accountant-page__missing-fee {
+  color: #FCA5A5;
+}
+
+/* Reporting period */
+.school-app[data-theme="dark"] .accountant-page__reporting-period {
+  background: linear-gradient(145deg, #193A4B, #172D43);
+  border-color: #315B70;
+  box-shadow: var(--shadow);
+}
+
+.school-app[data-theme="dark"] .accountant-page__reporting-field label {
+  color: #A5DFF0;
+}
+
+.school-app[data-theme="dark"] .accountant-page__reporting-field select {
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  border-color: #3B6076;
+}
+
+.school-app[data-theme="dark"] .accountant-page__reporting-field select:focus {
+  border-color: var(--accent);
+}
+
+
+/* ACCOUNTANT PAGE — REFINED THEME LAYER */
+.school-app .accountant-page {
+  --accountant-panel: #ffffff;
+  --accountant-panel-soft: #f8fafc;
+  --accountant-border: #e2e8f0;
+  --accountant-text: #172033;
+  --accountant-muted: #64748b;
+  --accountant-heading: #172554;
+  color: var(--accountant-text);
+}
+
+.school-app[data-theme="dark"] .accountant-page {
+  --accountant-panel: #14213a;
+  --accountant-panel-soft: #1b2945;
+  --accountant-border: #34445d;
+  --accountant-text: #e8eef8;
+  --accountant-muted: #a8b3c7;
+  --accountant-heading: #eff6ff;
+}
+
+.accountant-page__header { margin-bottom: 1.5rem; }
+.accountant-page__header h1,
+.accountant-page__section-header { color: var(--accountant-heading); }
+.accountant-page__header p { color: var(--accountant-muted); }
+
+.accountant-page__reporting-period,
+.accountant-page__level-breakdown,
+.accountant-page__actions,
+.accountant-page__account-generation,
+.accountant-page__students,
+.accountant-page__transactions,
+.accountant-page__expenses {
+  background: var(--accountant-panel);
+  border: 1px solid var(--accountant-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+}
+
+.school-app[data-theme="dark"] .accountant-page__reporting-period,
+.school-app[data-theme="dark"] .accountant-page__level-breakdown,
+.school-app[data-theme="dark"] .accountant-page__actions,
+.school-app[data-theme="dark"] .accountant-page__account-generation,
+.school-app[data-theme="dark"] .accountant-page__students,
+.school-app[data-theme="dark"] .accountant-page__transactions,
+.school-app[data-theme="dark"] .accountant-page__expenses {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.accountant-page__reporting-field label { color: var(--accountant-muted); }
+
+.accountant-page__reporting-field input,
+.accountant-page__reporting-field select,
+.accountant-page__reporting-controls input,
+.accountant-page__reporting-controls select,
+.accountant-page .student-account-search input,
+.accountant-page .transaction-search input,
+.accountant-page .transaction-search select {
+  color: var(--accountant-text);
+  background: var(--accountant-panel-soft);
+  border: 1px solid var(--accountant-border);
+  border-radius: 9px;
+}
+
+.accountant-page__reporting-field input:focus,
+.accountant-page__reporting-field select:focus,
+.accountant-page__reporting-controls input:focus,
+.accountant-page__reporting-controls select:focus,
+.accountant-page .student-account-search input:focus,
+.accountant-page .transaction-search input:focus,
+.accountant-page .transaction-search select:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.16);
+}
+
+.accountant-page input::placeholder { color: var(--accountant-muted); }
+
+.accountant-page__table-wrapper,
+.accountant-page .student-account-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--accountant-border);
+  border-radius: 12px;
+  background: var(--accountant-panel);
+}
+
+.accountant-page__table,
+.accountant-page .student-account-table {
+  color: var(--accountant-text);
+  background: var(--accountant-panel);
+}
+
+.accountant-page__table th,
+.accountant-page .student-account-table th {
+  color: var(--accountant-muted);
+  background: var(--accountant-panel-soft);
+  border-bottom: 1px solid var(--accountant-border);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.accountant-page__table td,
+.accountant-page .student-account-table td {
+  color: var(--accountant-text);
+  border-bottom: 1px solid var(--accountant-border);
+}
+
+.accountant-page__table tbody tr:hover,
+.accountant-page .student-account-table tbody tr:hover {
+  background: var(--accountant-panel-soft);
+}
+
+.accountant-page__table tbody tr:last-child td,
+.accountant-page .student-account-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.accountant-page__missing-fee,
+.accountant-page__empty,
+.accountant-page .student-account-pagination {
+  color: var(--accountant-muted);
+}
+
+.accountant-page__summary-error,
+.accountant-page__manage-categories { border-radius: 10px; }
+
+@media (max-width: 768px) {
+  .accountant-page__reporting-period,
+  .accountant-page__level-breakdown,
+  .accountant-page__actions,
+  .accountant-page__account-generation,
+  .accountant-page__students,
+  .accountant-page__transactions,
+  .accountant-page__expenses { border-radius: 13px; }
+
+  .accountant-page__header { text-align: center; }
+  .accountant-page__header h1,
+  .accountant-page__header p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* RECENT EXPENSES — SECTION HEADER */
+.school-app .accountant-page .accountant-page__expenses-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.school-app .accountant-page .accountant-page__expenses-header .accountant-page__section-header {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.school-app .accountant-page .accountant-page__manage-categories {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.6rem 1rem;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.school-app .accountant-page .accountant-page__manage-categories:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.school-app .accountant-page .accountant-page__manage-categories:focus-visible {
+  outline: 3px solid rgba(96, 165, 250, 0.35);
+  outline-offset: 2px;
+}
+
+.school-app[data-theme="dark"] .accountant-page .accountant-page__manage-categories {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.13);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+.school-app[data-theme="dark"] .accountant-page .accountant-page__manage-categories:hover {
+  background: rgba(59, 130, 246, 0.23);
+  border-color: rgba(96, 165, 250, 0.42);
+}
+
+@media (max-width: 600px) {
+  .school-app .accountant-page .accountant-page__expenses-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .school-app .accountant-page .accountant-page__expenses-header .accountant-page__section-header {
+    text-align: center;
+  }
+
+  .school-app .accountant-page .accountant-page__manage-categories {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .school-app .accountant-page .accountant-page__manage-categories {
+    transition: none;
+  }
+}

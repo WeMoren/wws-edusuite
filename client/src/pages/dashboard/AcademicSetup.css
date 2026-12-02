@@ -1865,3 +1865,420 @@ box-sizing: border-box;
     font-size: 0.75rem;
     font-weight: 600;
 }
+/* =========================================================
+   WWS-EduSuite Dark Theme — Academic Setup
+   Scoped to the school dashboard; light theme is unchanged.
+========================================================= */
+
+.school-app[data-theme="dark"] .academic-setup-page {
+    color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .academic-setup-page h1,
+.school-app[data-theme="dark"] .academic-setup-page h2,
+.school-app[data-theme="dark"] .academic-setup-page h3,
+.school-app[data-theme="dark"] .academic-setup-page h4,
+.school-app[data-theme="dark"] .academic-setup-page strong {
+    color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .academic-setup-page p,
+.school-app[data-theme="dark"] .academic-setup-page > p {
+    color: var(--text-secondary);
+}
+
+.school-app[data-theme="dark"] .academic-setup-page__header p,
+.school-app[data-theme="dark"] .academic-classes__item span,
+.school-app[data-theme="dark"] .academic-terms__item span,
+.school-app[data-theme="dark"] .academic-subjects__item span,
+.school-app[data-theme="dark"] .academic-subjects__item small,
+.school-app[data-theme="dark"] .academic-result-settings > p,
+.school-app[data-theme="dark"] .academic-assessment > p,
+.school-app[data-theme="dark"] .academic-assessment__total span,
+.school-app[data-theme="dark"] .academic-grading > p,
+.school-app[data-theme="dark"] .academic-streams > p,
+.school-app[data-theme="dark"] .academic-streams__item small,
+.school-app[data-theme="dark"] .academic-combinations > p,
+.school-app[data-theme="dark"] .academic-combinations__item > div:first-child span,
+.school-app[data-theme="dark"] .academic-combinations__item > div:first-child small {
+    color: var(--text-secondary);
+}
+
+/* Main setup panels */
+.school-app[data-theme="dark"] .academic-setup__category,
+.school-app[data-theme="dark"] .academic-levels__form,
+.school-app[data-theme="dark"] .academic-sessions,
+.school-app[data-theme="dark"] .academic-classes,
+.school-app[data-theme="dark"] .academic-sections,
+.school-app[data-theme="dark"] .academic-result-settings,
+.school-app[data-theme="dark"] .academic-grading,
+.school-app[data-theme="dark"] .academic-streams,
+.school-app[data-theme="dark"] .academic-combinations {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+/* Form controls */
+.school-app[data-theme="dark"] .academic-setup-page input:not([type="checkbox"]):not([type="radio"]),
+.school-app[data-theme="dark"] .academic-setup-page select,
+.school-app[data-theme="dark"] .academic-setup-page textarea {
+    background-color: var(--surface-muted);
+    color: var(--text-primary);
+    border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .academic-setup-page input::placeholder,
+.school-app[data-theme="dark"] .academic-setup-page textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.school-app[data-theme="dark"] .academic-setup-page input:focus,
+.school-app[data-theme="dark"] .academic-setup-page select:focus,
+.school-app[data-theme="dark"] .academic-setup-page textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.14);
+}
+
+.school-app[data-theme="dark"] .academic-setup-page select option {
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .academic-setup-page label,
+.school-app[data-theme="dark"] .academic-subjects__core {
+    color: var(--text-primary);
+}
+
+/* Academic levels */
+.school-app[data-theme="dark"] .academic-setup__level,
+.school-app[data-theme="dark"] .academic-levels__item {
+    background: var(--surface-muted);
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .academic-setup__level:hover {
+    background: var(--surface-elevated);
+    border-color: var(--accent);
+}
+
+.school-app[data-theme="dark"] .academic-levels__number {
+    background: var(--accent-soft);
+    color: #93c5fd;
+}
+
+/* Sessions, terms, classes and sections */
+.school-app[data-theme="dark"] .academic-sessions__item,
+.school-app[data-theme="dark"] .academic-terms__item,
+.school-app[data-theme="dark"] .academic-classes__item,
+.school-app[data-theme="dark"] .academic-sections__class,
+.school-app[data-theme="dark"] .academic-sections__item {
+    background: var(--surface-muted);
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .academic-sections__class h3 {
+    background: var(--surface-elevated);
+    border-bottom-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .academic-sections__item {
+    border-bottom-color: var(--border);
+}
+
+/* Current session and term indicators */
+.school-app[data-theme="dark"] .academic-current-badge,
+.school-app[data-theme="dark"] .academic-sessions__actions .set-current:disabled,
+.school-app[data-theme="dark"] .academic-terms__actions .set-current:disabled {
+    background: rgba(74, 222, 128, 0.13);
+    color: #86efac;
+    border: 1px solid rgba(74, 222, 128, 0.25);
+}
+
+.school-app[data-theme="dark"] .academic-sessions__actions .set-current,
+.school-app[data-theme="dark"] .academic-terms__actions .set-current {
+    background: var(--accent-soft);
+    color: #93c5fd;
+}
+
+/* Subject lists and combinations */
+.school-app[data-theme="dark"] .academic-subjects__item {
+    background: var(--surface-muted);
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .academic-combinations__item {
+    background: var(--surface-muted);
+    border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .academic-combinations__item:hover,
+.school-app[data-theme="dark"] .academic-streams__item:hover {
+    background: var(--surface-elevated);
+    border-color: var(--accent);
+}
+
+.school-app[data-theme="dark"] .academic-combinations__item strong,
+.school-app[data-theme="dark"] .academic-streams__item strong {
+    color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .academic-combinations__subjects span {
+    background: var(--surface-elevated);
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .academic-combinations__item > div:first-child small:last-child {
+    background: rgba(74, 222, 128, 0.13);
+    color: #86efac;
+}
+
+/* Stream labels and assignment actions */
+.school-app[data-theme="dark"] .academic-streams__item span {
+    background: var(--accent-soft);
+    color: #93c5fd;
+}
+
+.school-app[data-theme="dark"] .academic-streams__actions .assign {
+    background: var(--accent-soft);
+    color: #93c5fd;
+}
+
+.school-app[data-theme="dark"] .academic-streams__actions .assign:hover {
+    background: rgba(37, 99, 235, 0.3);
+}
+
+/* Assessment structure */
+.school-app[data-theme="dark"] .academic-assessment {
+    background: var(--surface-muted);
+    border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .academic-assessment__total {
+    background: var(--accent-soft);
+}
+
+.school-app[data-theme="dark"] .academic-assessment__total strong {
+    color: #93c5fd;
+}
+
+/* Grading rules */
+.school-app[data-theme="dark"] .academic-grading__item {
+    background: var(--surface-muted);
+    border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .academic-grading__edit {
+    background: var(--surface-elevated);
+    border-color: var(--border);
+}
+
+/* Edit modal */
+.school-app[data-theme="dark"] .edit-modal__content {
+    background: var(--surface-elevated);
+    border-color: var(--border);
+    color: var(--text-primary);
+    box-shadow: var(--shadow);
+}
+
+.school-app[data-theme="dark"] .edit-modal__checkbox {
+    background: var(--accent-soft);
+    border-color: rgba(96, 165, 250, 0.3);
+    color: #93c5fd;
+}
+
+.school-app[data-theme="dark"] .edit-modal__actions button:last-child {
+    background: var(--surface-muted);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+/* Preserve distinct edit and delete action colours */
+.school-app[data-theme="dark"] .academic-levels__actions .edit,
+.school-app[data-theme="dark"] .academic-sessions__actions .edit,
+.school-app[data-theme="dark"] .academic-classes__actions .edit,
+.school-app[data-theme="dark"] .academic-sections__actions .edit,
+.school-app[data-theme="dark"] .academic-level__actions .edit,
+.school-app[data-theme="dark"] .academic-terms__actions .edit,
+.school-app[data-theme="dark"] .academic-subjects__actions .edit,
+.school-app[data-theme="dark"] .academic-grading__actions .edit {
+    background: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+}
+
+.school-app[data-theme="dark"] .academic-levels__actions .delete,
+.school-app[data-theme="dark"] .academic-sessions__actions .delete,
+.school-app[data-theme="dark"] .academic-classes__actions .delete,
+.school-app[data-theme="dark"] .academic-sections__actions .delete,
+.school-app[data-theme="dark"] .academic-level__actions .delete,
+.school-app[data-theme="dark"] .academic-terms__actions .delete,
+.school-app[data-theme="dark"] .academic-subjects__actions .delete,
+.school-app[data-theme="dark"] .academic-grading__actions .delete {
+    background: rgba(248, 113, 113, 0.14);
+    color: #fca5a5;
+}
+
+/* Consistent keyboard focus */
+.school-app[data-theme="dark"] .academic-setup-page button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   ACADEMIC SETUP — STREAMS DARK THEME REFINEMENT
+   ========================================================= */
+
+.school-app[data-theme="dark"] .academic-streams {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(96, 165, 250, 0.08), transparent 35%),
+        var(--surface);
+    border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .academic-streams > h2 {
+    color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .academic-streams__form input {
+    background: var(--surface-muted);
+    color: var(--text-primary);
+    border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .academic-streams__form input::placeholder {
+    color: var(--text-muted);
+}
+
+.school-app[data-theme="dark"] .academic-streams__form input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.16);
+}
+
+.school-app[data-theme="dark"] .academic-streams__item {
+    background: var(--surface-muted);
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+.school-app[data-theme="dark"] .academic-streams__item:hover {
+    background: var(--surface-elevated);
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.school-app[data-theme="dark"] .academic-streams__item strong {
+    color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .academic-streams__item span {
+    background: var(--accent-soft);
+    color: #93c5fd;
+}
+
+.school-app[data-theme="dark"] .academic-streams__item small {
+    color: var(--text-secondary);
+}
+
+.school-app[data-theme="dark"] .academic-streams__actions .assign {
+    background: var(--accent-soft);
+    color: #93c5fd;
+    border: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+.school-app[data-theme="dark"] .academic-streams__actions .assign:hover {
+    background: rgba(37, 99, 235, 0.3);
+    border-color: var(--accent);
+}
+
+/* Mobile overflow fix: Sessions, Terms and Subjects */
+@media (max-width: 768px) {
+    .academic-sessions,
+    .academic-terms,
+    .academic-subjects,
+    .academic-sessions__form,
+    .academic-terms__form,
+    .academic-subjects__form,
+    .academic-sessions__list,
+    .academic-terms__list,
+    .academic-subjects__list,
+    .academic-sessions__item,
+    .academic-terms__item,
+    .academic-subjects__item {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .academic-sessions,
+    .academic-terms,
+    .academic-subjects {
+        padding: 1rem;
+    }
+
+    .academic-sessions__form,
+    .academic-terms__form,
+    .academic-subjects__form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .academic-sessions__form input,
+    .academic-terms__form input,
+    .academic-terms__form select,
+    .academic-subjects__form input[type="text"],
+    .academic-subjects__form select {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .academic-sessions__form button,
+    .academic-terms__form button,
+    .academic-subjects__form button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .academic-subjects__list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .academic-subjects__core {
+        align-self: flex-start;
+        white-space: normal;
+    }
+
+    .academic-sessions__item,
+    .academic-terms__item,
+    .academic-subjects__item {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 0.75rem;
+        padding: 0.85rem;
+    }
+
+    .academic-sessions__item > *,
+    .academic-terms__item > *,
+    .academic-subjects__item > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .academic-sessions__actions,
+    .academic-terms__actions,
+    .academic-subjects__actions {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        max-width: 100%;
+        gap: 0.5rem;
+    }
+}

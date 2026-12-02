@@ -1,171 +1,325 @@
+/* =========================================
+   RESULTS PAGE
+========================================= */
+
 .results-page {
+  width: 100%;
+  min-width: 0;
   padding: 24px;
+  color: var(--text-primary);
 }
 
 .results-page h1 {
-  margin-bottom: 8px;
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
 }
 
 .results-page > p {
-  margin-bottom: 24px;
-  color: #64748b;
+  margin: 0 0 24px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
 }
 
+.results-page h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 19px;
+  font-weight: 700;
+}
 
+.results-page h3 {
+  margin: 0 0 14px;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+}
 
-/* Filter section */
+/* =========================================
+   ACADEMIC FILTERS
+========================================= */
+
 .results-filters {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  padding: 20px;
-  margin-bottom: 24px;
-  background: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: end;
+  margin-bottom: 26px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
 }
 
 .results-filters > div {
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .results-filters label {
-  font-size: 14px;
-  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 650;
 }
 
 .results-filters select {
   width: 100%;
+  min-height: 43px;
   padding: 10px 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  background: #ffffff;
-  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.results-filters button {
-  align-self: end;
-  padding: 10px 18px;
-  border: none;
-  border-radius: 6px;
+.results-filters select:focus,
+.results-entry__scores input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.results-filters select option {
+  color: var(--text-primary);
+  background: var(--surface);
+}
+
+.results-filters button,
+.results-page > button {
+  min-height: 43px;
+  padding: 10px 20px;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
-    background: #2563eb;
-    color: #ffffff;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.results-filters button:hover,
+.results-page > button:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.16);
+  transform: translateY(-1px);
+}
 
-/* Students and Subjects */
+/* =========================================
+   STUDENT AND SUBJECT PREVIEW
+========================================= */
+
 .results-preview {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
 }
 
 .results-preview > h2 {
   grid-column: 1 / -1;
+  margin-bottom: 2px;
 }
 
 .results-preview__students,
 .results-preview__subjects {
+  min-width: 0;
   padding: 20px;
-  background: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
 }
 
 .results-preview__students h3,
 .results-preview__subjects h3 {
-  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
 }
 
 .results-preview__students p,
 .results-preview__subjects p {
-  margin-bottom: 6px;
+  margin: 0;
+  padding: 9px 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--border);
 }
 
+.results-preview__students p:last-child,
+.results-preview__subjects p:last-child {
+  border-bottom: 0;
+}
 
-/*Result entry*/
+/* =========================================
+   RESULTS ENTRY
+========================================= */
+
 .results-entry {
-  margin-top: 24px;
+  min-width: 0;
+  margin-top: 28px;
+}
+
+.results-entry > h2 {
+  margin-bottom: 16px;
 }
 
 .results-entry__table-wrapper {
   width: 100%;
   overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-muted) var(--surface-muted);
 }
 
 .results-entry__table {
   width: 100%;
-  min-width: 750px;
-  border-collapse: collapse;
-  background: #ffffff;
+  min-width: 850px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
 }
 
 .results-entry__table th,
 .results-entry__table td {
-  padding: 14px;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 15px;
   text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.results-entry__table th:last-child,
+.results-entry__table td:last-child {
+  border-right: 0;
 }
 
 .results-entry__table th {
-  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: var(--text-primary);
+  background: var(--surface-elevated);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.results-entry__table td {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.results-entry__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.results-entry__table tbody tr:hover {
+  background: var(--surface-elevated);
+}
+
+.results-entry__table td:first-child {
+  min-width: 170px;
+  color: var(--text-primary);
+  font-weight: 650;
 }
 
 .results-entry__scores {
   display: flex;
+  min-width: 150px;
   flex-direction: column;
   gap: 10px;
-  min-width: 150px;
 }
 
 .results-entry__subject {
-  font-weight: 600;
+  margin-bottom: 2px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .results-entry__scores label {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 13px;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 650;
 }
 
 .results-entry__scores input {
   width: 100%;
+  min-height: 36px;
   padding: 8px 10px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  color: var(--text-primary);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .results-entry__scores strong {
-  font-size: 14px;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
+.results-entry__not-offered {
+  min-width: 130px;
+  color: var(--text-muted) !important;
+  background: var(--surface-muted);
+  text-align: center !important;
+  vertical-align: middle !important;
+}
 
-/*Save button*/
+.results-entry__not-offered span {
+  display: inline-block;
+  padding: 6px 9px;
+  color: var(--text-secondary);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* Save Results */
+
 .results-page > button {
   margin-top: 20px;
-  padding: 11px 20px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-    background: #2563eb;
-    color: #ffffff;
 }
 
+/* =========================================
+   STUDENT RESULTS
+========================================= */
 
 .results-students {
+  min-width: 0;
   margin-top: 32px;
   padding: 24px;
-
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
 }
 
 .results-students__header {
@@ -173,128 +327,240 @@
 }
 
 .results-students__header h2 {
-  margin: 0 0 6px;
-
-  font-size: 20px;
-  font-weight: 700;
-  color: #111827;
+  margin: 0 0 7px;
+  color: var(--text-primary);
+  font-size: 19px;
+  font-weight: 750;
 }
 
 .results-students__header p {
   margin: 0;
-
-  font-size: 14px;
-  color: #6b7280;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .results-students__list {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .results-students__item {
   display: flex;
+  min-width: 0;
   align-items: center;
   justify-content: space-between;
-
   gap: 20px;
-
-  padding: 16px 18px;
-
-  background: #f8fafc;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
+  padding: 18px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .results-students__item:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  border-color: var(--accent);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.07);
   transform: translateY(-1px);
 }
 
 .results-students__info {
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px;
 }
 
 .results-students__info strong {
+  margin-bottom: 3px;
+  color: var(--text-primary);
   font-size: 15px;
-  font-weight: 600;
-  color: #111827;
+  font-weight: 750;
 }
 
 .results-students__info span {
-  font-size: 13px;
-  color: #6b7280;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-.results-students__item button {
-  flex-shrink: 0;
+/* =========================================
+   RESULT DOCUMENT AUTHORIZATION
+========================================= */
 
-  padding: 9px 14px;
+.results-document-controls {
+  display: flex;
+  min-width: 220px;
+  max-width: 360px;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
 
-  border: none;
+.results-document-controls > strong {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.results-document-controls > span {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.results-document-controls > button,
+.results-students__item > button {
+  min-height: 36px;
+  padding: 9px 13px;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid transparent;
   border-radius: 7px;
-
-  background: #2563eb;
-  color: #ffffff;
-
-  font-size: 13px;
-  font-weight: 600;
-
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
-
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.results-students__item button:hover {
-  background: #1d4ed8;
+.results-document-controls > button:hover,
+.results-students__item > button:hover {
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
-.results-students__item button:active {
+.results-document-controls > button:disabled,
+.results-students__item > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.results-document-controls > strong:last-child {
+  padding: 8px 10px;
+  color: var(--success);
+  background: var(--accent-soft);
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+/* Individual result download actions */
+
+.results-students__item > button {
+  flex-shrink: 0;
+  white-space: normal;
+}
+
+.results-students__item > button + button {
+  color: var(--text-primary);
+  background: var(--surface-muted);
+  border-color: var(--border);
+}
+
+.results-students__item > button + button:hover {
+  background: var(--surface);
+}
+
+/* =========================================
+   NOT APPLICABLE / EMPTY RESULT CELLS
+========================================= */
+
+.result-not-applicable {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* =========================================
+   INTERACTION AND ACCESSIBILITY
+========================================= */
+
+.results-page button:focus-visible,
+.results-page select:focus-visible,
+.results-page input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.results-page button:active:not(:disabled) {
   transform: translateY(0);
 }
 
-.result-not-applicable {
-  text-align: center;
-  vertical-align: middle;
-  font-size: 1.2rem;
-  color: #999;
+/* =========================================
+   DARK THEME REFINEMENTS
+========================================= */
+
+.school-app[data-theme="dark"] .results-entry__table th {
+  background: #1B2945;
+  color: #E8EEF8;
 }
 
-@media (max-width: 600px) {
-  .results-students {
-    padding: 18px;
+.school-app[data-theme="dark"] .results-entry__table tbody tr:hover {
+  background: rgba(96, 165, 250, 0.055);
+}
+
+.school-app[data-theme="dark"] .results-entry__not-offered {
+  background: rgba(34, 51, 77, 0.65);
+}
+
+.school-app[data-theme="dark"] .results-document-controls {
+  background: #101B32;
+}
+
+.school-app[data-theme="dark"] .results-students__item > button + button {
+  color: var(--text-primary);
+  background: #22334D;
+  border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .results-students__item > button + button:hover {
+  background: #2B3D59;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .results-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .results-students__item {
     align-items: flex-start;
-    flex-direction: column;
+    flex-wrap: wrap;
   }
 
-  .results-students__item button {
-    width: 100%;
+  .results-document-controls {
+    max-width: none;
   }
 }
 
+/* =========================================
+   MOBILE
+========================================= */
 
-/*Mobile Responsiveness*/
 @media (max-width: 768px) {
   .results-page {
-    padding: 16px;
+    padding: 18px;
+  }
+
+  .results-page h1 {
+    font-size: 23px;
   }
 
   .results-filters {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    padding: 18px;
   }
 
   .results-filters button {
@@ -302,37 +568,92 @@
   }
 
   .results-preview {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .results-preview > h2 {
+    grid-column: auto;
+  }
+
+  .results-preview__students,
+  .results-preview__subjects {
+    padding: 17px;
+  }
+
+  .results-entry {
+    margin-top: 24px;
+  }
+
+  .results-entry__table th,
+  .results-entry__table td {
+    padding: 12px;
+  }
+
+  .results-students {
+    padding: 18px;
+  }
+
+  .results-students__item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+    padding: 16px;
+  }
+
+  .results-students__info {
+    width: 100%;
+  }
+
+  .results-document-controls {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .results-students__item > button {
+    width: 100%;
   }
 }
 
-/* Result document authorization controls */
-.results-document-controls {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+@media (max-width: 480px) {
+  .results-page {
+    padding: 14px;
+  }
 
-  min-width: 220px;
-  padding: 12px;
+  .results-page h1 {
+    font-size: 21px;
+  }
 
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-}
+  .results-page > p {
+    margin-bottom: 19px;
+    font-size: 13px;
+  }
 
-.results-document-controls > strong {
-  font-size: 13px;
-  font-weight: 700;
-  color: #1e293b;
-}
+  .results-filters {
+    padding: 15px;
+    border-radius: 11px;
+  }
 
-.results-document-controls > span {
-  font-size: 12px;
-  color: #64748b;
-}
+  .results-preview__students,
+  .results-preview__subjects,
+  .results-students {
+    padding: 15px;
+  }
 
-.results-document-controls button {
-  white-space: normal;
+  .results-page h2,
+  .results-students__header h2 {
+    font-size: 17px;
+  }
+
+  .results-students__info strong {
+    font-size: 14px;
+  }
+
+  .results-students__info span {
+    font-size: 11px;
+  }
+
+  .results-document-controls {
+    padding: 13px;
+  }
 }

@@ -39,3 +39,16 @@
   font-size: 12px;
   font-weight: 500;
 }
+
+/* School app dark theme */
+.school-app[data-theme="dark"] .activity-item {
+  border-bottom-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .activity-item__title {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .activity-item__time {
+  color: var(--text-muted);
+}

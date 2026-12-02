@@ -26,3 +26,50 @@ textarea {
   color: blue;
   font-size: 20px;
 }
+/* WWS-EduSuite application theme tokens */
+.school-app {
+  --app-bg: #f1f5fb;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+
+  color-scheme: light;
+  color: var(--text-primary);
+  background: var(--app-bg);
+  min-height: 100vh;
+}
+
+.school-app[data-theme="dark"] {
+  --app-bg: #0A0F24;
+  --surface: #14213A;
+  --surface-elevated: #1B2945;
+  --surface-muted: #22334D;
+  --text-primary: #E8EEF8;
+  --text-secondary: #A8B3C7;
+  --text-muted: #8293AC;
+  --border: #34445D;
+  --accent: #60A5FA;
+  --accent-hover: #93C5FD;
+  --accent-soft: rgba(37, 99, 235, 0.18);
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --danger: #F87171;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+
+  color-scheme: dark;
+}
+
+.school-app[data-theme="light"] {
+  color-scheme: light;
+}

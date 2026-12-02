@@ -1,16 +1,18 @@
-
 .dashboard-layout {
   display: flex;
   min-height: calc(100vh - 70px);
   width: 100%;
   min-width: 0;
+  background: var(--app-bg);
 }
 
 .dashboard-content {
   flex: 1 1 0;
   min-width: 0;
   padding: 2rem;
-  background-color: #f1f5fb;
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .sidebar-backdrop {
@@ -35,7 +37,7 @@
     width: 100%;
     height: auto;
     border: none;
-    background: rgb(15 23 42 / 45%);
+    background: rgb(5 10 25 / 65%);
     cursor: pointer;
   }
 }
@@ -45,7 +47,6 @@
     padding: 0.75rem;
   }
 }
-
 
 /* Subscription access restriction */
 
@@ -61,11 +62,11 @@
   width: 100%;
   max-width: 540px;
   padding: 2.5rem;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   text-align: center;
-  box-shadow: 0 8px 30px rgb(15 23 42 / 5%);
+  box-shadow: var(--shadow);
 }
 
 .subscription-access-icon {
@@ -76,21 +77,21 @@
   height: 64px;
   margin: 0 auto 1.5rem;
   border-radius: 50%;
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 1.75rem;
   font-weight: 700;
 }
 
 .subscription-access-card h2 {
   margin: 0 0 0.75rem;
-  color: #0f172a;
+  color: var(--text-primary);
   font-size: 1.5rem;
 }
 
 .subscription-access-card p {
   margin: 0 0 1.5rem;
-  color: #64748b;
+  color: var(--text-secondary);
   line-height: 1.7;
 }
 
@@ -114,6 +115,7 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .subscription-access-button:hover {
@@ -126,10 +128,17 @@
 }
 
 .subscription-access-button--secondary {
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
 }
 
 .subscription-access-button--secondary:hover {
-  background: #e2e8f0;
+  background: var(--surface-elevated);
+}
+
+@media (max-width: 480px) {
+  .subscription-access-card {
+    padding: 1.75rem 1.25rem;
+  }
 }

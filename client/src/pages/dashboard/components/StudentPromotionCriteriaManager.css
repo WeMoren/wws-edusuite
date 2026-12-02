@@ -949,3 +949,339 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================================
+   DARK THEME — PROMOTION CRITERIA MANAGEMENT
+   Scoped to the school dashboard; light theme is unchanged.
+   ========================================================= */
+
+.school-app[data-theme="dark"] .student-promotion-criteria-manager {
+  --spcm-primary: #60a5fa;
+  --spcm-primary-dark: #93c5fd;
+  --spcm-text: #e8eef8;
+  --spcm-muted: #a8b3c7;
+  --spcm-border: #34445d;
+  --spcm-surface: #14213a;
+  --spcm-background: #1b2945;
+  --spcm-success: #4ade80;
+  --spcm-danger: #f87171;
+  --spcm-warning: #fbbf24;
+
+  color: var(--spcm-text);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(96, 165, 250, 0.10), transparent 32%),
+    var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+.school-app[data-theme="dark"] .spcm-section-title h2,
+.school-app[data-theme="dark"] .spcm-form-heading h3,
+.school-app[data-theme="dark"] .spcm-configurations-heading h3,
+.school-app[data-theme="dark"] .spcm-card-top h3,
+.school-app[data-theme="dark"] .spcm-empty-state h3 {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .spcm-card-eyebrow,
+.school-app[data-theme="dark"] .spcm-section-title p,
+.school-app[data-theme="dark"] .spcm-form-heading p,
+.school-app[data-theme="dark"] .spcm-configurations-heading p,
+.school-app[data-theme="dark"] .spcm-field small,
+.school-app[data-theme="dark"] .spcm-selection-heading p,
+.school-app[data-theme="dark"] .spcm-coverage-note,
+.school-app[data-theme="dark"] .spcm-card-note,
+.school-app[data-theme="dark"] .spcm-loading p,
+.school-app[data-theme="dark"] .spcm-empty-state p,
+.school-app[data-theme="dark"] .spcm-manager-footer > span,
+.school-app[data-theme="dark"] .spcm-version-heading,
+.school-app[data-theme="dark"] .spcm-version-box > p,
+.school-app[data-theme="dark"] .spcm-form-footer p {
+  color: var(--text-secondary);
+}
+
+.school-app[data-theme="dark"] .spcm-section-icon {
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #6d5dfc);
+}
+
+.school-app[data-theme="dark"] .spcm-button-light {
+  color: var(--text-primary);
+  background: var(--surface-muted);
+  border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .spcm-button-light:hover:not(:disabled) {
+  color: var(--accent-hover);
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+}
+
+.school-app[data-theme="dark"] .spcm-button-danger {
+  color: #fca5a5;
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.school-app[data-theme="dark"] .spcm-button-danger:hover:not(:disabled) {
+  background: rgba(248, 113, 113, 0.2);
+}
+
+.school-app[data-theme="dark"] .spcm-guidance-item {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(96, 165, 250, 0.25);
+}
+
+.school-app[data-theme="dark"] .spcm-guidance-item:nth-child(2) {
+  background: rgba(139, 92, 246, 0.12);
+  border-color: rgba(167, 139, 250, 0.25);
+}
+
+.school-app[data-theme="dark"] .spcm-guidance-item:nth-child(3) {
+  background: rgba(34, 197, 94, 0.10);
+  border-color: rgba(74, 222, 128, 0.25);
+}
+
+.school-app[data-theme="dark"] .spcm-guidance-number {
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.22);
+}
+
+.school-app[data-theme="dark"] .spcm-guidance-item:nth-child(2) .spcm-guidance-number {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.22);
+}
+
+.school-app[data-theme="dark"] .spcm-guidance-item:nth-child(3) .spcm-guidance-number {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.18);
+}
+
+.school-app[data-theme="dark"] .spcm-guidance-item strong,
+.school-app[data-theme="dark"] .spcm-choice strong,
+.school-app[data-theme="dark"] .spcm-selection-heading h4,
+.school-app[data-theme="dark"] .spcm-subject-details strong {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .spcm-guidance-item p,
+.school-app[data-theme="dark"] .spcm-choice small,
+.school-app[data-theme="dark"] .spcm-subject-details small {
+  color: var(--text-secondary);
+}
+
+.school-app[data-theme="dark"] .spcm-message-error {
+  color: #fca5a5;
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+.school-app[data-theme="dark"] .spcm-message-success {
+  color: #86efac;
+  background: rgba(74, 222, 128, 0.10);
+  border-color: rgba(74, 222, 128, 0.28);
+}
+
+.school-app[data-theme="dark"] .spcm-message-warning,
+.school-app[data-theme="dark"] .spcm-inline-warning {
+  color: #fcd34d;
+  background: rgba(251, 191, 36, 0.10);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+
+.school-app[data-theme="dark"] .spcm-form {
+  background: var(--surface-elevated);
+  border-color: var(--border);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);
+}
+
+.school-app[data-theme="dark"] .spcm-close-button {
+  color: var(--text-secondary);
+  background: var(--surface-muted);
+  border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .spcm-close-button:hover {
+  color: #fca5a5;
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.school-app[data-theme="dark"] .spcm-field label {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .spcm-field input,
+.school-app[data-theme="dark"] .spcm-field select {
+  color: var(--text-primary);
+  background: var(--surface-muted);
+  border-color: var(--border);
+  color-scheme: dark;
+}
+
+.school-app[data-theme="dark"] .spcm-field input::placeholder {
+  color: var(--text-muted);
+}
+
+.school-app[data-theme="dark"] .spcm-field select option {
+  color: var(--text-primary);
+  background: var(--surface-elevated);
+}
+
+.school-app[data-theme="dark"] .spcm-field input:focus,
+.school-app[data-theme="dark"] .spcm-field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.16);
+}
+
+.school-app[data-theme="dark"] .spcm-selection-section {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .spcm-selection-count,
+.school-app[data-theme="dark"] .spcm-total-count {
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.16);
+  border-color: rgba(96, 165, 250, 0.25);
+}
+
+.school-app[data-theme="dark"] .spcm-choice,
+.school-app[data-theme="dark"] .spcm-subject-choice {
+  background: var(--surface-muted);
+  border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .spcm-choice:hover,
+.school-app[data-theme="dark"] .spcm-subject-choice:hover {
+  border-color: var(--accent);
+}
+
+.school-app[data-theme="dark"] .spcm-choice:has(input:checked),
+.school-app[data-theme="dark"] .spcm-subject-choice:has(input:checked) {
+  background: rgba(37, 99, 235, 0.17);
+  border-color: var(--accent);
+}
+
+.school-app[data-theme="dark"] .spcm-choice input,
+.school-app[data-theme="dark"] .spcm-subject-choice input {
+  accent-color: var(--accent);
+}
+
+.school-app[data-theme="dark"] .spcm-subject-initial {
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.18);
+}
+
+.school-app[data-theme="dark"] .spcm-subject-choice:nth-child(3n + 2) .spcm-subject-initial {
+  color: #d8b4fe;
+  background: rgba(168, 85, 247, 0.16);
+}
+
+.school-app[data-theme="dark"] .spcm-subject-choice:nth-child(3n) .spcm-subject-initial {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.15);
+}
+
+.school-app[data-theme="dark"] .spcm-form-footer {
+  border-top-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .spcm-criteria-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .spcm-criteria-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 23px rgba(0, 0, 0, 0.2);
+}
+
+.school-app[data-theme="dark"] .spcm-status-active {
+  color: #86efac;
+  background: rgba(74, 222, 128, 0.14);
+}
+
+.school-app[data-theme="dark"] .spcm-status-inactive {
+  color: var(--text-secondary);
+  background: var(--surface-muted);
+}
+
+.school-app[data-theme="dark"] .spcm-sealed-box {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), var(--surface));
+  border-color: rgba(74, 222, 128, 0.25);
+}
+
+.school-app[data-theme="dark"] .spcm-draft-box {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), var(--surface));
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+.school-app[data-theme="dark"] .spcm-version-icon {
+  color: #86efac;
+  background: rgba(74, 222, 128, 0.16);
+}
+
+.school-app[data-theme="dark"] .spcm-draft-box .spcm-version-icon {
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.2);
+}
+
+.school-app[data-theme="dark"] .spcm-version-box > strong {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .spcm-version-box .spcm-empty-version {
+  color: var(--text-muted);
+}
+
+.school-app[data-theme="dark"] .spcm-card-footer {
+  border-top-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .spcm-loading,
+.school-app[data-theme="dark"] .spcm-empty-state {
+  background: var(--surface-elevated);
+  border-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .spcm-loading-spinner {
+  border-color: var(--surface-muted);
+  border-top-color: var(--accent);
+}
+
+.school-app[data-theme="dark"] .spcm-empty-icon {
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.18);
+}
+
+.school-app[data-theme="dark"] .spcm-manager-footer {
+  border-top-color: var(--border);
+}
+
+.school-app[data-theme="dark"] .spcm-footer-dot {
+  background: var(--success);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.15);
+}
+
+.school-app[data-theme="dark"] .spcm-refresh-button {
+  color: var(--accent);
+}
+
+.school-app[data-theme="dark"] .spcm-refresh-button:hover:not(:disabled) {
+  color: var(--accent-hover);
+}
+
+.school-app[data-theme="dark"] .student-promotion-criteria-manager button:focus-visible,
+.school-app[data-theme="dark"] .student-promotion-criteria-manager input:focus-visible,
+.school-app[data-theme="dark"] .student-promotion-criteria-manager select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 650px) {
+  .school-app[data-theme="dark"] .student-promotion-criteria-manager {
+    background:
+      radial-gradient(circle at 100% 0%, rgba(96, 165, 250, 0.08), transparent 35%),
+      var(--surface);
+  }
+}

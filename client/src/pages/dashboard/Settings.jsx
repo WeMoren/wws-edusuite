@@ -1,11 +1,14 @@
 
 import React, { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "../../context/ThemeContext";
 import "./Settings.css";
 import NotificationDialog from "../../components/common/NotificationDialog/NotificationDialog";
 import { useAuth } from "../../auth/AuthContext";
 
 const Settings = () => {
   const { authToken } = useAuth();
+  const { theme, setTheme } = useTheme();
   const API_BASE_URL = "http://localhost:5000/api";
   const [officialIds, setOfficialIds] = useState({});
   const [schoolProfile, setSchoolProfile] = useState({
@@ -266,6 +269,49 @@ const Settings = () => {
         Manage your school information and system
         settings.
       </p>
+
+      <section className="settings-appearance">
+        <div className="settings-appearance__heading">
+          <div>
+            <h2>Appearance</h2>
+            <p>Choose how WWS-EduSuite looks on your device.</p>
+          </div>
+        </div>
+
+        <div className="settings-appearance__options">
+          <button
+            type="button"
+            className={`settings-appearance__option ${theme === "dark" ? "active" : ""}`}
+            onClick={() => setTheme("dark")}
+            aria-pressed={theme === "dark"}
+          >
+            <span className="settings-appearance__icon">
+              <Moon size={21} />
+            </span>
+            <span className="settings-appearance__option-text">
+              <strong>Dark</strong>
+              <small>Midnight navy theme</small>
+            </span>
+            <span className="settings-appearance__indicator" />
+          </button>
+
+          <button
+            type="button"
+            className={`settings-appearance__option ${theme === "light" ? "active" : ""}`}
+            onClick={() => setTheme("light")}
+            aria-pressed={theme === "light"}
+          >
+            <span className="settings-appearance__icon">
+              <Sun size={21} />
+            </span>
+            <span className="settings-appearance__option-text">
+              <strong>Light</strong>
+              <small>Classic light theme</small>
+            </span>
+            <span className="settings-appearance__indicator" />
+          </button>
+        </div>
+      </section>
 
       {/* --------------------------------
           School Profile

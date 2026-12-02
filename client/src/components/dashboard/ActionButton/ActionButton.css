@@ -50,3 +50,22 @@
   font-weight: 650;
   line-height: 1.45;
 }
+
+/* School app dark theme */
+.school-app[data-theme="dark"] .action-button {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.school-app[data-theme="dark"] .action-button:hover {
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .action-button__icon {
+  background: var(--accent-soft);
+  border-color: rgba(96, 165, 250, 0.25);
+  color: var(--accent);
+}

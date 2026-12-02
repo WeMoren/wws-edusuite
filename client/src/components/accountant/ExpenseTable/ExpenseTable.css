@@ -1,74 +1,157 @@
-.expense-table__wrapper {
+.expense-table-wrapper {
   width: 100%;
   overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #ffffff;
 }
 
 .expense-table {
   width: 100%;
-  border-collapse: collapse;
+  min-width: 620px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #172033;
   background: #ffffff;
 }
 
 .expense-table th,
 .expense-table td {
-  padding: 0.85rem 1rem;
+  padding: 0.95rem 1rem;
   text-align: left;
-  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+  border-bottom: 1px solid #e8edf4;
 }
 
 .expense-table th {
-  background: #f9fafb;
-  font-weight: 600;
+  color: #64748b;
+  background: #f8fafc;
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .expense-table td {
-  vertical-align: middle;
+  color: #334155;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.expense-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.expense-table tbody tr {
+  transition: background 0.18s ease;
 }
 
 .expense-table tbody tr:hover {
-  background: #f9fafb;
+  background: #f8fafc;
+}
+
+.expense-table__category {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .expense-table__actions {
   display: flex;
-  gap: 0.5rem;
   align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
 }
 
 .expense-table__actions button {
-  padding: 0.45rem 0.75rem;
-  border: none;
-  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
   cursor: pointer;
-  font-size: 0.85rem;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .expense-table__edit {
-  background: #e0f2fe;
-  color: #0369a1;
+  color: #2563eb;
+  background: #eff6ff !important;
+  border-color: #dbeafe !important;
 }
 
 .expense-table__delete {
-  background: #fee2e2;
-  color: #b91c1c;
+  color: #dc2626;
+  background: #fef2f2 !important;
+  border-color: #fee2e2 !important;
 }
 
 .expense-table__actions button:hover {
-  opacity: 0.85;
+  filter: brightness(0.96);
 }
 
+.expense-table__actions button:focus-visible {
+  outline: 3px solid rgba(96, 165, 250, 0.35);
+  outline-offset: 2px;
+}
 
-/*Mobile / Small Screens*/
+.school-app[data-theme="dark"] .expense-table-wrapper {
+  background: #14213a;
+  border-color: #34445d;
+}
+
+.school-app[data-theme="dark"] .expense-table {
+  color: #e8eef8;
+  background: #14213a;
+}
+
+.school-app[data-theme="dark"] .expense-table th {
+  color: #a8b3c7;
+  background: #1b2945;
+  border-color: #34445d;
+}
+
+.school-app[data-theme="dark"] .expense-table td {
+  color: #dbe5f3;
+  border-color: #2c3c55;
+}
+
+.school-app[data-theme="dark"] .expense-table tbody tr:hover {
+  background: #1b2945;
+}
+
+.school-app[data-theme="dark"] .expense-table__edit {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.13) !important;
+  border-color: rgba(96, 165, 250, 0.2) !important;
+}
+
+.school-app[data-theme="dark"] .expense-table__delete {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12) !important;
+  border-color: rgba(248, 113, 113, 0.2) !important;
+}
 
 @media (max-width: 768px) {
-  .expense-table__wrapper {
-    overflow: hidden;
+  .expense-table-wrapper {
+    overflow: visible;
+    border: 0;
+    background: transparent;
   }
 
   .expense-table {
     display: block;
-    width: 100%;
+    min-width: 0;
+    background: transparent;
   }
 
   .expense-table thead {
@@ -76,19 +159,17 @@
   }
 
   .expense-table tbody {
-    display: block;
-    width: 100%;
+    display: grid;
+    gap: 0.85rem;
   }
 
   .expense-table tr {
     display: block;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
     background: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
   }
 
   .expense-table td {
@@ -96,33 +177,144 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
-    min-width: 0;
-    padding: 0.65rem 0;
-    border-bottom: 1px solid #f1f5f9;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid #edf1f6;
     text-align: right;
     overflow-wrap: anywhere;
   }
 
   .expense-table td::before {
     content: attr(data-label);
-    flex: 0 0 auto;
+    flex: 0 0 38%;
     color: #64748b;
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: 0.73rem;
+    font-weight: 700;
     text-align: left;
   }
 
   .expense-table td:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
+    border-bottom: 0;
   }
 
   .expense-table__actions {
     justify-content: flex-end;
-    flex-wrap: wrap;
   }
 
+  .school-app[data-theme="dark"] .expense-table tr {
+    background: #14213a;
+    border-color: #34445d;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+  }
+
+  .school-app[data-theme="dark"] .expense-table td {
+    color: #dbe5f3;
+    border-color: #2c3c55;
+  }
+
+  .school-app[data-theme="dark"] .expense-table td::before {
+    color: #a8b3c7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expense-table tbody tr,
   .expense-table__actions button {
-    padding: 0.45rem 0.7rem;
+    transition: none;
+  }
+}
+
+/* RECENT EXPENSES — CATEGORY BADGES AND ACTIONS */
+.school-app .accountant-page .expense-table__category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 0.35rem 0.7rem;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.school-app .accountant-page .expense-table__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+}
+
+.school-app .accountant-page .expense-table__actions button {
+  min-width: 58px;
+  min-height: 34px;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.school-app .accountant-page .expense-table__edit {
+  color: #1d4ed8;
+  background: #eff6ff !important;
+  border: 1px solid #bfdbfe !important;
+}
+
+.school-app .accountant-page .expense-table__delete {
+  color: #dc2626;
+  background: #fef2f2 !important;
+  border: 1px solid #fecaca !important;
+}
+
+.school-app .accountant-page .expense-table__edit:hover {
+  background: #dbeafe !important;
+}
+
+.school-app .accountant-page .expense-table__delete:hover {
+  background: #fee2e2 !important;
+}
+
+.school-app[data-theme="dark"] .accountant-page .expense-table__category {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.25);
+}
+
+.school-app[data-theme="dark"] .accountant-page .expense-table__edit {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.13) !important;
+  border-color: rgba(96, 165, 250, 0.25) !important;
+}
+
+.school-app[data-theme="dark"] .accountant-page .expense-table__delete {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12) !important;
+  border-color: rgba(248, 113, 113, 0.25) !important;
+}
+
+.school-app[data-theme="dark"] .accountant-page .expense-table__edit:hover {
+  background: rgba(59, 130, 246, 0.23) !important;
+}
+
+.school-app[data-theme="dark"] .accountant-page .expense-table__delete:hover {
+  background: rgba(239, 68, 68, 0.22) !important;
+}
+
+@media (max-width: 768px) {
+  .school-app .accountant-page .expense-table__actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .school-app .accountant-page .expense-table__actions button {
+    transition: none;
   }
 }

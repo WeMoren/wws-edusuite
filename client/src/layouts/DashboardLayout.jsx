@@ -1,4 +1,5 @@
 import React, {useEffect, useState } from 'react'
+import { useTheme } from "../context/ThemeContext";
 import {Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from "../auth/AuthContext";
 import { hasPermission } from "../auth/permissions";
@@ -11,6 +12,7 @@ import initialResults from "../data/results";
 
 const DashboardLayout = () => {
     const location = useLocation();
+    const { theme } = useTheme();
 
     const {
         authToken,
@@ -1109,7 +1111,7 @@ useEffect(() => {
 
 
 return (
-    <>
+    <div className="school-app" data-theme={theme}>
         <Header
             onMenuToggle={() => setIsSidebarOpen((isOpen) => !isOpen)}
         />
@@ -1256,7 +1258,7 @@ return (
     )}
             </main>
         </div>
-    </>
+    </div>
 );
 
 }

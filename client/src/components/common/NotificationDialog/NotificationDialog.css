@@ -55,3 +55,10 @@
 .notification-dialog__actions button:hover {
   opacity: 0.85;
 }
+/* School app dark theme */
+.school-app[data-theme="dark"] .notification-dialog {
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}

@@ -70,3 +70,29 @@
     flex-basis: 40px;
   }
 }
+
+/* School app dark theme */
+.school-app[data-theme="dark"] .stat-card {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+.school-app[data-theme="dark"] .stat-card:hover {
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+}
+
+.school-app[data-theme="dark"] .stat-card__title {
+  color: var(--text-secondary);
+}
+
+.school-app[data-theme="dark"] .stat-card__value {
+  color: var(--text-primary);
+}
+
+.school-app[data-theme="dark"] .stat-card__icon {
+  background: var(--accent-soft);
+  border-color: rgba(96, 165, 250, 0.25);
+  color: var(--accent);
+}

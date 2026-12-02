@@ -1,85 +1,153 @@
-
 .finance-action {
-  width: 100%;
-  min-height: 105px;
-  padding: 1.15rem;
-
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  gap: 0.45rem;
-
-  border: 1px solid transparent;
-  border-left: 4px solid;
-  border-radius: 10px;
-
-  cursor: pointer;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 112px;
+  padding: 1.2rem;
   text-align: left;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .finance-action:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 18px rgba(15, 23, 42, 0.09);
+  transform: translateY(-2px);
+  border-color: var(--finance-action-accent, #60a5fa);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
 }
 
 .finance-action:focus-visible {
-  outline: 3px solid #2563eb;
-  outline-offset: 3px;
+  outline: 3px solid rgba(96, 165, 250, 0.35);
+  outline-offset: 2px;
 }
 
 .finance-action__label {
-  font-size: 1rem;
-  font-weight: 700;
+  color: #172033;
+  font-size: 0.95rem;
+  font-weight: 750;
 }
 
 .finance-action__description {
-  font-size: 0.85rem;
+  color: #64748b;
+  font-size: 0.8rem;
   line-height: 1.5;
 }
 
-/* Record Payment — Green */
-.finance-action--green {
-  background: #ecfdf5;
-  border-color: #a7f3d0;
-  border-left-color: #10b981;
+.finance-action--blue { --finance-action-accent: #3b82f6; background: #eff6ff; }
+.finance-action--green { --finance-action-accent: #16a34a; background: #f0fdf4; }
+.finance-action--amber { --finance-action-accent: #d97706; background: #fffbeb; }
+.finance-action--purple { --finance-action-accent: #9333ea; background: #faf5ff; }
+.finance-action--teal { --finance-action-accent: #0d9488; background: #f0fdfa; }
+
+.school-app[data-theme="dark"] .finance-action {
+  background: #1b2945;
+  border-color: #34445d;
 }
 
-.finance-action--green .finance-action__label {
-  color: #047857;
+.school-app[data-theme="dark"] .finance-action:hover {
+  background: #22334d;
+  border-color: var(--finance-action-accent, #60a5fa);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
 }
 
-.finance-action--green .finance-action__description {
-  color: #059669;
+.school-app[data-theme="dark"] .finance-action__label {
+  color: #eff6ff;
 }
 
-/* Add Expense — Purple */
-.finance-action--purple {
-  background: #f5f3ff;
-  border-color: #ddd6fe;
-  border-left-color: #8b5cf6;
+.school-app[data-theme="dark"] .finance-action__description {
+  color: #a8b3c7;
 }
 
-.finance-action--purple .finance-action__label {
-  color: #6d28d9;
+.school-app[data-theme="dark"] .finance-action--blue { --finance-action-accent: #60a5fa; }
+.school-app[data-theme="dark"] .finance-action--green { --finance-action-accent: #4ade80; }
+.school-app[data-theme="dark"] .finance-action--amber { --finance-action-accent: #fbbf24; }
+.school-app[data-theme="dark"] .finance-action--purple { --finance-action-accent: #c084fc; }
+.school-app[data-theme="dark"] .finance-action--teal { --finance-action-accent: #2dd4bf; }
+
+@media (max-width: 600px) {
+  .finance-action {
+    min-height: 100px;
+    padding: 1rem;
+    border-radius: 12px;
+  }
 }
 
-.finance-action--purple .finance-action__description {
-  color: #7c3aed;
+@media (prefers-reduced-motion: reduce) {
+  .finance-action { transition: none; }
+  .finance-action:hover { transform: none; }
 }
 
-/* Generate Fee Account — Blue */
-.finance-action--blue {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  border-left-color: #3b82f6;
+/* Quick action cards — explicit button reset and layout */
+.school-app .accountant-page .finance-action {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 120px;
+  padding: 1.25rem;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--finance-action-accent, #60a5fa);
+  border-radius: 14px;
+  background-color: #ffffff;
+  color: #172033;
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
 }
 
-.finance-action--blue .finance-action__label {
-  color: #1d4ed8;
+.school-app .accountant-page .finance-action--green { background: #f0fdf4; }
+.school-app .accountant-page .finance-action--purple { background: #faf5ff; }
+.school-app .accountant-page .finance-action--blue { background: #eff6ff; }
+
+.school-app .accountant-page .finance-action__label {
+  display: block;
+  color: #172033;
 }
 
-.finance-action--blue .finance-action__description {
-  color: #3b82f6;
+.school-app .accountant-page .finance-action__description {
+  display: block;
+  color: #64748b;
+}
+
+.school-app .accountant-page .finance-action:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
+}
+
+.school-app[data-theme="dark"] .accountant-page .finance-action {
+  background: #1b2945;
+  border-color: #34445d;
+  border-left-color: var(--finance-action-accent, #60a5fa);
+  color: #eff6ff;
+}
+
+.school-app[data-theme="dark"] .accountant-page .finance-action__label {
+  color: #eff6ff;
+}
+
+.school-app[data-theme="dark"] .accountant-page .finance-action__description {
+  color: #a8b3c7;
+}
+
+.school-app[data-theme="dark"] .accountant-page .finance-action:hover {
+  background: #22334d;
+}
+
+.school-app .accountant-page__actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: 700px;
+}
+
+@media (max-width: 600px) {
+  .school-app .accountant-page__actions-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

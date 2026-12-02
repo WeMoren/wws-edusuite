@@ -5,15 +5,18 @@ import "./index.css";
 import App from "./App.jsx";
 import { AuthProvider } from "./auth/AuthContext";
 import { PlatformAuthProvider } from "./platform/auth/PlatformAuthContext";
+import { ThemeProvider } from "./context/ThemeContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <AuthProvider>
-        <PlatformAuthProvider>
-          <App />
-        </PlatformAuthProvider>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <PlatformAuthProvider>
+            <App />
+          </PlatformAuthProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   </StrictMode>
 );
