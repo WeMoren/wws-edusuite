@@ -1,202 +1,164 @@
-# WWS-EduSuite — School Setup Manual Screenshot Capture Checklist
+# WWS-EduSuite — School Setup Manual Screenshot Checklist
 
-**Purpose:** Plan and track genuine application screenshots for the School Setup Manual & User Guide.
-**Status:** Ready for capture
-**Related document:** `docs/FEATURE_WORKFLOW_INVENTORY.md`
+**Purpose:** Track genuine application screenshots for the School Setup Manual and User Guide.
 
----
+**Capture status:** 45 screenshots copied into `docs/screenshots/`. Visual quality and sensitive-information review remains pending.
 
-## 1. Capture guidelines
+**Important:** The original 76-item checklist was a capture plan. Some views were combined into single screenshots, some features were unavailable, and some filenames reflect the order in which screenshots were captured rather than the final manual order.
 
-Before capturing:
+## 1. Screenshot guidelines
 
-- Run the application in a stable local environment.
-- Use a dedicated demonstration school and demonstration accounts.
-- Use fictional student, parent, staff and financial information.
-- Do not expose passwords, authentication tokens, API keys, private email addresses or real personal data.
-- Use a consistent browser window size and zoom level.
-- Keep the application sidebar visible when it helps establish the navigation path.
-- Capture the actual application UI. Do not create mock screenshots or edit the interface to suggest functionality that does not exist.
-- Capture dialogs in a separate image when their fields or instructions cannot be read clearly in the full-page screenshot.
-- Avoid screenshots containing unnecessary browser developer tools, errors or unrelated desktop content.
-- Save original screenshots without stretching or distorting them.
-- Crop only where necessary to improve readability, without removing important context.
+- Use genuine screenshots of the running application.
+- Use fictional demonstration data.
+- Do not expose passwords, authentication tokens, API keys, private email addresses or real personal information.
+- Preserve original image dimensions and quality.
+- Do not fabricate screenshots for unavailable features.
+- Keep the original captured images in `docs/screenshots/`.
+- Review every image for readability and sensitive information before publishing the manual.
 
-Recommended format: PNG.
+## 2. Captured screenshots
 
-## 2. File naming convention
-
-Save screenshots in a dedicated folder:
-
-`docs/screenshots/`
-
-Use descriptive filenames in lowercase with hyphens. For example:
-
-`01-dashboard-overview.png`
-
-Keep the original screenshots in this folder. The manual can use selected images from it.
-
-## 3. Screenshot checklist
-
-Mark each item complete only after the screenshot has been captured and checked for readability and sensitive information.
+All filenames below refer to files in `docs/screenshots/`.
 
 ### A. Dashboard and navigation
 
-- [ ] `01-dashboard-overview.png` — Main dashboard after signing in.
-- [ ] `02-sidebar-principal.png` — Principal navigation menu.
-- [ ] `03-sidebar-school-admin.png` — School Admin navigation menu.
-- [ ] `04-sidebar-exam-officer.png` — Exam Officer navigation menu.
-- [ ] `05-sidebar-head-teacher.png` — Head Teacher navigation menu.
-- [ ] `06-sidebar-accountant.png` — Accountant navigation menu.
-
-Capture role menus only where the relevant demonstration accounts are available.
+- [x] `01-dashboard-overview.png` — Main dashboard full-page overview.
+- [x] `01a-dashboard-summary-cards.png` — Dashboard summary cards.
+- [x] `01b-dashboard-academic-performance.png` — Dashboard academic performance.
+- [x] `01c-dashboard-activities-events-actions.png` — Activities, events and quick actions.
+- [x] `02-sidebar-principal.png` — Principal navigation.
+- [x] `03-sidebar-school-admin.png` — School Admin navigation.
+- [x] `03-sidebar-exam-officer.png` — Exam Officer navigation.
 
 ### B. Academic Setup
 
-- [ ] `07-academic-setup-overview.png` — Academic Setup page and section navigation.
-- [ ] `08-academic-levels.png` — Academic levels list and add-level form.
-- [ ] `09-academic-sessions.png` — Academic sessions and current-session controls.
-- [ ] `10-academic-terms.png` — Terms linked to an academic session.
-- [ ] `11-academic-classes.png` — Class creation within Academic Setup.
-- [ ] `12-academic-sections.png` — Section creation.
-- [ ] `13-academic-streams.png` — Stream creation.
-- [ ] `14-stream-level-assignment.png` — Assign Levels dialog.
-- [ ] `15-subject-combinations.png` — Subject combination creation.
-- [ ] `16-combination-subject-assignment.png` — Assign Subjects dialog.
-- [ ] `17-subjects.png` — Subject creation and academic-level assignment.
-- [ ] `18-assessment-structure.png` — CAT and Exam assessment structure.
-- [ ] `19-grading-system.png` — Grading rules list and add/edit form.
+- [x] `07-academic-setup-overview.png` — Academic Setup overview.
+- [x] `08-academic-levels.png` — Academic levels.
+- [x] `09-academic-session.png` — Academic sessions.
+- [x] `10-academic-terms.png` — Academic terms.
+- [x] `11-classes.png` — Classes.
+- [x] `12-sections.png` — Sections.
+- [x] `13-streams.png` — Streams.
+- [x] `14-subject-combination.png` — Subject combinations.
+- [x] `15-assign-subjects-and-subjectsto-academic-level.png` — Subject assignment to academic levels.
+- [x] `16-assessment-and-grading.png` — Assessment structure and grading system.
 
 ### C. Students
 
-- [ ] `20-students-list.png` — Student list, search and filters.
-- [ ] `21-add-student-personal-details.png` — Student personal information form.
-- [ ] `22-add-student-enrolment.png` — Academic session, level, class and section enrolment fields.
-- [ ] `23-student-senior-secondary-fields.png` — Stream and subject-combination fields where applicable.
-- [ ] `24-student-details.png` — Student details page using demonstration data.
+- [x] `17-students-list.png` — Students list.
+- [x] `18-add-student-personal-details-and-enrollment.png` — Student personal details and enrolment.
+- [x] `19-student-senior-secondary-details.png` — Senior Secondary student details.
+- [x] `20-student-details.png` — Student details view.
 
-### D. Classes, Sections and Teachers
+### D. Student Progression
 
-- [ ] `25-classes-list.png` — Classes list and filters.
-- [ ] `26-add-class.png` — Add Class dialog and generated class-name preview.
-- [ ] `27-sections-list.png` — Sections list.
-- [ ] `28-add-section.png` — Add Section dialog.
-- [ ] `29-teachers-list.png` — Teacher list and filters.
-- [ ] `30-add-teacher.png` — Add Teacher form.
+These screenshots were captured later, but this module belongs immediately after Students in the manual.
+
+- [x] `45-student-progression-promotion-criteria.png` — Promotion Criteria Management.
+- [x] `46-student-progression-academic-session.png` — Academic Session section.
 
 ### E. Staff Management
 
-- [ ] `31-staff-management.png` — Staff list and statuses.
-- [ ] `32-add-staff-member.png` — Add staff member form.
-- [ ] `33-staff-invitation.png` — Invitation action or invitation status, using a safe demonstration account.
+- [x] `21-staff-list.png` — Staff Management list.
+- [x] `22-add-staff.png` — Add Staff form.
 
 ### F. Attendance
 
-- [ ] `34-attendance-selection.png` — Session, term, date and class selection.
-- [ ] `35-attendance-marking.png` — Student attendance list with Present and Absent controls.
-- [ ] `36-attendance-summary.png` — Attendance totals, unmarked count and attendance rate.
+- [x] `23-attendance-overview.png` — Attendance overview, marking interface and attendance records/history.
 
 ### G. Results
 
-- [ ] `37-results-selection.png` — Session, term, class and section selection.
-- [ ] `38-results-score-entry.png` — CA and Exam score-entry interface.
-- [ ] `39-result-draft.png` — Result document draft and status.
-- [ ] `40-result-authorisation.png` — Authorisation status showing the two required roles.
-- [ ] `41-finalized-result.png` — Finalized result document view or genuine PDF preview.
+- [x] `24-results-overview.png` — Results page overview.
+- [x] `25-result-entry-and-draft-results.png` — Result entry and draft results.
+- [x] `26-published-results-and-approval.png` — Published results and approval view.
 
-Do not use incomplete or unapproved results as examples of a finalized document.
+### H. Academic Analytics
 
-### H. Student Progression and Promotion Criteria
+- [x] `27-academic-analytics-overview.png` — Academic Analytics overview.
+- [x] `28-academic-analytics-performance-breakdown.png` — Performance breakdown.
+- [x] `29-academic-analytics-data-coverage.png` — Data Coverage.
 
-- [ ] `42-student-progression-overview.png` — Student Progression page.
-- [ ] `43-progression-session-selection.png` — Source and destination session selection.
-- [ ] `44-progression-outcomes.png` — Student outcome selection.
-- [ ] `45-progression-preview.png` — Criteria evaluation and progression preview.
-- [ ] `46-progression-confirmation.png` — Confirmation before processing.
-- [ ] `47-progression-history.png` — Processed progression history.
-- [ ] `48-promotion-criteria.png` — Promotion criteria configuration.
-- [ ] `49-promotion-criteria-lifecycle.png` — Draft, sealed and active status where available.
+### I. Parents
 
-Do not process a real student's progression merely to obtain a screenshot. Use demonstration records.
+- [x] `30-parents-list.png` — Parents list.
+- [x] `31-add-parent.png` — Add Parent form.
 
-### I. Academic Analytics
+### J. Accountant
 
-- [ ] `50-academic-analytics.png` — Academic Analytics overview with safe demonstration data.
+- [x] `33-accountant-dashboard.png` — Accountant dashboard capture.
+- [x] `34-accountant-financial-summary.png` — Financial summary.
+- [x] `35-accountant-dashboard.png` — Additional Accountant dashboard capture showing a different view.
+- [x] `36-accountant-recent-transactions-and-expenses.png` — Recent transactions and recent expenses.
 
-Capture only metrics and labels that are actually displayed by the running application.
+### K. Events
 
-### J. Parents
+- [x] `37-events-overview.png` — Events overview.
+- [x] `38-add-event.png` — Add Event form.
 
-- [ ] `51-parents-list.png` — Parent list and linked children.
-- [ ] `52-add-parent.png` — Add Parent form.
-- [ ] `53-link-students-to-parent.png` — Student linking and relationship selection.
+### L. Settings
 
-### K. School Fees
+- [x] `40-settings-school-profile.png` — School Profile.
+- [x] `41-settings-document-authorization.png` — Document Authorization.
 
-- [ ] `54-school-fees-overview.png` — Fee structures list and summary.
-- [ ] `55-create-fee-structure.png` — Session, term, level and structure name.
-- [ ] `56-fee-structure-items.png` — Fee items and calculated total.
-- [ ] `57-fee-structure-status.png` — Current and non-current structure display.
+### M. School Fees
 
-### L. Accountant
+- [x] `42-school-fees-create-structure.png` — Create Fee Structure.
+- [x] `43-school-fees-structures-list.png` — Fee Structures list.
 
-- [ ] `58-accountant-overview.png` — Financial summary cards.
-- [ ] `59-student-fee-accounts.png` — Student fee accounts and payment statuses.
-- [ ] `60-generate-fee-account.png` — Generate Current-Term Fee Account action.
-- [ ] `61-record-payment.png` — Record Payment form.
-- [ ] `62-payment-history.png` — Recent transactions and filters.
-- [ ] `63-payment-receipt.png` — Demonstration payment receipt PDF.
-- [ ] `64-record-expense.png` — Add Expense form.
-- [ ] `65-expense-categories.png` — Expense category management.
+### N. WWS Subscription
 
-Use fictional payment references and amounts. Ensure the receipt contains no real student or school financial information.
+- [x] `44-wws-subscription-overview.png` — WWS Subscription overview.
 
-### M. Events
+## 3. Unavailable or intentionally skipped views
 
-- [ ] `66-events-overview.png` — Events page and event list.
-- [ ] `67-add-event.png` — Add Event dialog.
-- [ ] `68-edit-event.png` — Edit Event dialog, if useful for the guide.
+The following views were not captured because they were unavailable, not implemented, or not separate sections in the running application.
 
-### N. Settings
+- Head Teacher and Accountant sidebar captures — No suitable demonstration accounts were available during capture.
+- Individual teacher details — Not implemented as a separate view.
+- Separate Attendance overview, marking and records screenshots — Covered together in `23-attendance-overview.png`.
+- Separate Results selection and draft screenshots — Covered by the available Results captures.
+- Student Progression workflow screens beyond Promotion Criteria Management and Academic Session — Not captured.
+- Parent details — Unavailable.
+- Separate Accountant financial summary, fee-account and other workflow screenshots beyond the actual captures — Not all were available as separate views.
+- Event details — Not implemented.
+- Separate Settings sections for logo preview and signature/stamp preview — Not captured.
+- Separate School Fees status and fee-item screenshots — Not captured.
+- WWS Subscription billing details, payment history and pending-payment verification — Not captured.
 
-- [ ] `69-settings-school-profile.png` — School Profile form.
-- [ ] `70-school-logo-preview.png` — School logo preview using a demonstration logo.
-- [ ] `71-document-authorization.png` — Principal, Exam Officer and Accounting Officer settings.
-- [ ] `72-signature-stamp-preview.png` — Signature and stamp previews using demonstration images.
+Do not create substitute screenshots for these views. Update this section only when the corresponding functionality is available and a genuine screenshot is captured.
 
-Never include real officials' signatures or private contact information in public documentation screenshots.
+## 4. Excluded images
 
-### O. WWS Subscription
+The following files are not part of the School Setup Manual screenshot collection:
 
-- [ ] `73-subscription-overview.png` — Subscription plan and status.
-- [ ] `74-subscription-billing-details.png` — Billing quote and annual calculation.
-- [ ] `75-subscription-payment-history.png` — Payment history and statuses.
-- [ ] `76-pending-payment-verification.png` — Verify payment action where a safe demonstration state is available.
+- `wws-edusuite-primary-dashboard-demo.png`
+- `wws-edusuite-school-fees-demo.png`
+- `wws-edusuite-accountant-demo.png`
+- `wws-edusuite-academic-anayltics-demo.png`
+- `wws-edusuite-results-demo.png`
 
-Do not initiate a real charge or expose a live payment reference for documentation purposes.
+These five images are intended to replace existing demo screenshots on the separate WeMoren Web Services website.
 
-## 4. Screenshot quality review
+The browser-generated Student Progression screenshot was also left out of the manual folder because the two clearly named Student Progression captures are already included.
 
-Before accepting each screenshot, check:
+## 5. Final quality review
 
-- [ ] The correct page and navigation context are visible.
-- [ ] Text, labels and form fields are readable.
-- [ ] No sensitive or real personal information is exposed.
-- [ ] The screenshot shows the actual current application.
-- [ ] No unrelated dialog or overlay obscures the important content.
-- [ ] The filename describes the screenshot.
-- [ ] The screenshot is saved in `docs/screenshots/`.
+The 45 files have been copied into `docs/screenshots/` and their PNG formats and dimensions have been checked.
 
-## 5. Capture progress
+Before the manual is published:
 
-Keep this checklist as the capture tracker. Do not mark screenshots complete until the corresponding files have been saved and reviewed.
-
-If a screen or dialog is unavailable, leave its checkbox unchecked and report it for review. Do not substitute a fabricated image.
-
-## 6. Modules intentionally excluded
-
-Library and Reception are confirmed placeholders in the reviewed application. They are intentionally excluded from operational screenshot capture and user instructions.
+- [ ] Review every screenshot visually.
+- [ ] Confirm all text and important interface details are readable.
+- [ ] Check for real personal information or sensitive data.
+- [ ] Confirm screenshots match the current application.
+- [ ] Select the most useful screenshots for each manual section.
+- [ ] Add screenshots and captions to the School Setup Manual.
+- [ ] Verify all image references in the final document.
 
 ---
 
-**End of screenshot capture checklist.**
+**Current capture collection: 45 screenshots.**
+
+**Original screenshots in Downloads:** Preserved.
+
+**Website demo replacement images:** Kept separate.
